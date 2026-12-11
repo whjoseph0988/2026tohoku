@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 東京・東北 8天7夜｜旅遊手帳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFCF6;
+      --card: #FFFFFF;
+      --ink: #3E3A39;
+      --ink-soft: #6E6764;
+      --coral: #F2A497;
+      --yellow: #F6D27A;
+      --blue: #A8D3E6;
+      --green: #B9DAA5;
+      --border: 3px solid #3E3A39;
+      --border-sm: 2.5px solid #3E3A39;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow: 0 4px 0 #3E3A39;
+      --shadow-sm: 0 3px 0 #3E3A39;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Huninn', 'Noto Sans TC', sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg);
+      border-bottom: var(--border);
+      padding: 10px 14px;
+    }
+
+    .top-nav-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background-color: var(--coral);
+      border-color: var(--ink);
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    /* Hero Section */
+    .hero-card {
+      background-color: var(--card);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-svg-wrap {
+      background-color: #FFF7E8;
+      border-bottom: var(--border);
+      padding: 10px 10px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-body {
+      padding: 18px 16px 20px;
+      text-align: center;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-sub {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .hero-route {
+      display: inline-block;
+      background-color: var(--blue);
+      border: var(--border-sm);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .countdown-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--yellow);
+      border: var(--border-sm);
+      border-radius: var(--radius-pill);
+      padding: 6px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 14px;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: var(--border-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    /* Flight Cards */
+    .flight-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flight-card {
+      background-color: var(--card);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-bottom: var(--border-sm);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .flight-top.outbound {
+      background-color: var(--blue);
+    }
+
+    .flight-top.inbound {
+      background-color: var(--green);
+    }
+
+    .flight-code-pill {
+      background-color: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      font-size: 13px;
+    }
+
+    .flight-main {
+      padding: 14px 16px;
+    }
+
+    .flight-times {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .flight-port {
+      text-align: center;
+      min-width: 78px;
+    }
+
+    .flight-time {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .flight-airport {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .flight-mid {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      padding: 0 6px;
+    }
+
+    .flight-dur {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .flight-line {
+      border-top: 2.5px dashed var(--ink);
+      width: 100%;
+    }
+
+    .flight-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12.5px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 9px;
+      font-weight: 700;
+    }
+
+    .meta-tag.warn {
+      background-color: #FFF0EC;
+      color: #B44132;
+      border-color: #B44132;
+    }
+
+    /* Date Switcher & Bouncing Track */
+    .date-track-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .date-scroll {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .date-scroll {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 6px;
+      }
+    }
+
+    .day-tab {
+      position: relative;
+      background-color: var(--card);
+      border: var(--border-sm);
+      border-radius: 14px;
+      padding: 8px 4px 7px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .day-tab:hover {
+      transform: translateY(-2px);
+    }
+
+    .day-tab.active {
+      background-color: var(--coral);
+      transform: translateY(-4px);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .day-tab-num {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .day-tab-week {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .day-tab.active .day-tab-week {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .day-tab-mascot {
+      display: none;
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+    }
+
+    .day-tab.active .day-tab-mascot {
+      display: block;
+      animation: mascotBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Day Summary Card */
+    .day-banner {
+      background-color: var(--card);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .day-banner.pop {
+      animation: cardPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .day-banner-svg {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      border: var(--border-sm);
+      background-color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .day-banner-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .day-badge {
+      display: inline-block;
+      background-color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 1px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .day-banner-title {
+      margin: 0 0 4px;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+
+    .day-hotel {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    /* Day 7 Weather Track Filter */
+    .track-filter-box {
+      background-color: #FFF7E8;
+      border: var(--border-sm);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .track-filter-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .track-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .track-pill {
+      border: 2px solid var(--ink);
+      background-color: var(--card);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease;
+    }
+
+    .track-pill.active {
+      background-color: var(--blue);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 0;
+      border-left: 3px dashed var(--ink);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .tl-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -24px;
+      top: 14px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      background-color: var(--card);
+      z-index: 2;
+    }
+
+    .tl-item.must .tl-dot {
+      background-color: var(--coral);
+    }
+
+    .tl-card {
+      background-color: var(--card);
+      border: var(--border-sm);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .tl-item.must .tl-card {
+      background-color: #FFF6F4;
+    }
+
+    .tl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .tl-left-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tl-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .cat-blue { background-color: var(--blue); }
+    .cat-yellow { background-color: var(--yellow); }
+    .cat-coral { background-color: var(--coral); }
+    .cat-green { background-color: var(--green); }
+
+    .must-badge {
+      background-color: var(--coral);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      background-color: var(--bg);
+    }
+
+    .status-badge.done {
+      background-color: var(--green);
+    }
+
+    .tl-title {
+      margin: 0 0 5px;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .tl-detail {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .tl-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1.5px dashed #D6CFCB;
+    }
+
+    .tl-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .copy-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Shopping Section */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      border: var(--border-sm);
+      background-color: var(--card);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .filter-pill.active {
+      background-color: var(--yellow);
+    }
+
+    .shop-progress {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .card-box {
+      background-color: var(--card);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 2px dashed #E6DFDA;
+      cursor: pointer;
+    }
+
+    .shop-item:last-child {
+      border-bottom: none;
+    }
+
+    .shop-item.checked .shop-name {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+    }
+
+    .custom-check {
+      width: 22px;
+      height: 22px;
+      border: 2.5px solid var(--ink);
+      border-radius: 7px;
+      background-color: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background-color 0.15s ease;
+    }
+
+    .checked .custom-check {
+      background-color: var(--green);
+    }
+
+    .shop-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .floor-badge {
+      background-color: var(--blue);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .shop-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .shop-desc {
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .tip-box {
+      background-color: #FFF7E8;
+      border: var(--border-sm);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    /* Todo & Hotels */
+    .todo-add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .todo-input {
+      flex: 1;
+      border: var(--border-sm);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background-color: var(--bg);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .todo-input:focus {
+      background-color: var(--card);
+    }
+
+    .todo-add-btn {
+      border: var(--border-sm);
+      border-radius: var(--radius-pill);
+      background-color: var(--coral);
+      color: var(--ink);
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 7px 14px;
+      cursor: pointer;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 4px;
+      border-bottom: 2px dashed #E6DFDA;
+      cursor: pointer;
+    }
+
+    .todo-item:last-child {
+      border-bottom: none;
+    }
+
+    .todo-text {
+      flex: 1;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .todo-item.checked .todo-text {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+    }
+
+    .hotel-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hotel-card {
+      background-color: var(--card);
+      border: var(--border-sm);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .hotel-dates {
+      display: inline-block;
+      background-color: var(--green);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hotel-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 2px;
+    }
+
+    .hotel-sub {
+      font-size: 12px;
+      color: var(--ink-soft);
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--blue);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background-color: var(--ink);
+      color: var(--bg);
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Gentle Picture-book Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes trainGlide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(10px); }
+    }
+
+    @keyframes snowFall {
+      0% { transform: translateY(-6px); opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { transform: translateY(8px); opacity: 0.3; }
+    }
+
+    @keyframes mascotBounce {
+      0% { transform: translateX(-50%) translateY(6px) scale(0.8); }
+      50% { transform: translateX(-50%) translateY(-6px) scale(1.12); }
+      100% { transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.97); opacity: 0.7; }
+      60% { transform: scale(1.015); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .anim-float { animation: floatSlow 3.6s ease-in-out infinite; }
+    .anim-train { animation: trainGlide 4.2s ease-in-out infinite; }
+    .anim-snow { animation: snowFall 3s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Top Nav -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#top" class="brand-pill">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="30" height="26" rx="10" fill="#F2A497" stroke="#3E3A39" stroke-width="2.5"/>
+          <circle cx="13" cy="17" r="2.2" fill="#3E3A39"/>
+          <circle cx="23" cy="17" r="2.2" fill="#3E3A39"/>
+          <path d="M14 22c2 2 6 2 8 0" stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="10" cy="20" r="2" fill="#F6D27A"/>
+          <circle cx="26" cy="20" r="2" fill="#F6D27A"/>
+        </svg>
+        <span>東北旅</span>
+      </a>
+      <nav class="nav-links" aria-label="頁面導覽">
+        <a href="#flights" class="nav-btn">航班</a>
+        <a href="#itinerary" class="nav-btn active">行程</a>
+        <a href="#shopping" class="nav-btn">逛街</a>
+        <a href="#prep" class="nav-btn">準備</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Card -->
+    <section class="hero-card">
+      <div class="hero-svg-wrap">
+        <svg class="hero-svg" viewBox="0 0 420 155" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="東京與東北雪景新幹線插圖">
+          <!-- Sky & Sun -->
+          <circle cx="360" cy="34" r="18" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5"/>
+          <!-- Clouds -->
+          <g class="anim-float">
+            <path d="M52 40h46a10 10 0 0 0 0-20 14 14 0 0 0-26-4 11 11 0 0 0-20 8 9 9 0 0 0 0 16Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.5"/>
+            <path d="M235 32h34a8 8 0 0 0 0-16 10 10 0 0 0-19-3 8 8 0 0 0-15 6 7 7 0 0 0 0 13Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.5"/>
+          </g>
+          <!-- Snow Mountains -->
+          <path d="M-5 112 L75 44 L155 112 Z" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M52 63 L75 44 L98 63 L86 68 L75 61 L64 68 Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M115 112 L205 34 L295 112 Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M178 57 L205 34 L232 57 L218 63 L205 55 L192 63 Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Red Torii (Lake Tazawa) -->
+          <g transform="translate(312, 66)">
+            <rect x="6" y="10" width="5" height="36" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+            <rect x="33" y="10" width="5" height="36" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+            <path d="M0 8 Q22 2 44 8 L44 13 Q22 8 0 13 Z" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+            <rect x="3" y="18" width="38" height="4" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+          </g>
+          <!-- Snow Ground & Lake -->
+          <rect x="-5" y="112" width="430" height="45" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/>
+          <!-- Shinkansen Train -->
+          <g transform="translate(46, 90)"><g class="anim-train">
+            <path d="M8 22 H166 C182 22 192 14 196 10 C186 2 170 0 154 0 H14 C6 0 2 6 2 14 C2 19 4 22 8 22 Z" fill="#FFFFFF" stroke="#3E3A39" stroke-width="2.5"/>
+            <path d="M6 12 H188" stroke="#B9DAA5" stroke-width="4"/>
+            <path d="M6 17 H182" stroke="#F2A497" stroke-width="2.5"/>
+            <rect x="20" y="5" width="16" height="6" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+            <rect x="44" y="5" width="16" height="6" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+            <rect x="68" y="5" width="16" height="6" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+            <rect x="92" y="5" width="16" height="6" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+            <rect x="116" y="5" width="16" height="6" rx="2" fill="#A8D3E6" stroke="#3E3A39" stroke-width="1.8"/>
+            <path d="M150 5 H166 L176 11 H150 Z" fill="#3E3A39"/>
+          </g>
+          </g>
+          <!-- Snowflakes -->
+          <g class="anim-snow">
+            <circle cx="32" cy="24" r="3" fill="#FFFFFF" stroke="#3E3A39" stroke-width="1.5"/>
+            <circle cx="145" cy="22" r="2.5" fill="#FFFFFF" stroke="#3E3A39" stroke-width="1.5"/>
+            <circle cx="290" cy="48" r="3" fill="#FFFFFF" stroke="#3E3A39" stroke-width="1.5"/>
+            <circle cx="395" cy="70" r="2.5" fill="#FFFFFF" stroke="#3E3A39" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-body">
+        <h1 class="hero-title">東京・東北 8 天 7 夜</h1>
+        <p class="hero-sub">2026/12/15 (二) – 12/22 (二) ｜ 黃振儒 &amp; 楊千慧</p>
+        <div class="hero-route">東京 ➔ 青森 ➔ 田澤湖・盛岡 ➔ 仙台</div>
+        <div class="countdown-wrap">
+          <div class="countdown-badge" id="countdownBadge">出發倒數計算中...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flights Section -->
+    <section id="flights">
+      <div class="section-head">
+        <div class="section-icon" style="background-color: var(--blue);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+          </svg>
+        </div>
+        <h2 class="section-title">往返航班</h2>
+      </div>
+
+      <div class="flight-stack">
+        <!-- Outbound -->
+        <article class="flight-card">
+          <div class="flight-top outbound">
+            <span>12/15 (二) 去程 · 中華航空</span>
+            <span class="flight-code-pill">CI100</span>
+          </div>
+          <div class="flight-main">
+            <div class="flight-times">
+              <div class="flight-port">
+                <div class="flight-time">09:30</div>
+                <div class="flight-airport">TPE 桃園 T2</div>
+              </div>
+              <div class="flight-mid">
+                <div class="flight-dur">約 3h</div>
+                <div class="flight-line"></div>
+              </div>
+              <div class="flight-port">
+                <div class="flight-time">13:30</div>
+                <div class="flight-airport">NRT 成田 T2</div>
+              </div>
+            </div>
+            <div class="flight-meta">
+              <span class="meta-tag warn">06:30–07:30 桃園 T2 報到</span>
+              <button type="button" class="copy-btn" data-copy="FCAQX5">訂位 FCAQX5 📋</button>
+              <button type="button" class="copy-btn" data-copy="297-2423935278">機票 297-2423935278 📋</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Inbound -->
+        <article class="flight-card">
+          <div class="flight-top inbound">
+            <span>12/22 (二) 回程 · 台灣虎航</span>
+            <span class="flight-code-pill">IT255</span>
+          </div>
+          <div class="flight-main">
+            <div class="flight-times">
+              <div class="flight-port">
+                <div class="flight-time">19:40</div>
+                <div class="flight-airport">SDJ 仙台 T1</div>
+              </div>
+              <div class="flight-mid">
+                <div class="flight-dur">返台班機</div>
+                <div class="flight-line"></div>
+              </div>
+              <div class="flight-port">
+                <div class="flight-time">23:00</div>
+                <div class="flight-airport">TPE 桃園</div>
+              </div>
+            </div>
+            <div class="flight-meta">
+              <span class="meta-tag warn">17:30–19:00 T1 報到 (20kg×2)</span>
+              <span class="meta-tag">座席 2E/2F · ¥44,280</span>
+              <button type="button" class="copy-btn" data-copy="O4UESF">訂位 O4UESF 📋</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Daily Itinerary Section -->
+    <section id="itinerary">
+      <div class="section-head">
+        <div class="section-icon" style="background-color: var(--coral);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+        </div>
+        <h2 class="section-title">每日行程</h2>
+      </div>
+
+      <div class="date-track-wrap">
+        <div class="date-scroll" id="dayTabs" role="tablist" aria-label="選擇行程日期"></div>
+      </div>
+
+      <div id="dayContent"></div>
+    </section>
+
+    <!-- Sendai Shopping Section -->
+    <section id="shopping">
+      <div class="section-head">
+        <div class="section-icon" style="background-color: var(--yellow);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <h2 class="section-title">仙台車站逛街地圖清單</h2>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-pills" id="shopFilters">
+          <button type="button" class="filter-pill active" data-filter="all">全部</button>
+          <button type="button" class="filter-pill" data-filter="must">⭐ 必逛</button>
+          <button type="button" class="filter-pill" data-filter="spal">S-PAL 仙台</button>
+          <button type="button" class="filter-pill" data-filter="parco">仙台 PARCO 1</button>
+        </div>
+        <span class="shop-progress" id="shopProgress"></span>
+      </div>
+
+      <div class="card-box" id="shopList"></div>
+
+      <div class="tip-box">
+        <strong>💡 逛街小指南：</strong>S-PAL 與仙台站直結（東口／西口／站內共構），寄物或搭車空檔皆可快速採買；PARCO 1 位於西口天橋步行 2 分鐘，寶可夢中心與吉伊卡哇熱門商品建議優先前往！
+      </div>
+    </section>
+
+    <!-- Prep & Hotels Section -->
+    <section id="prep">
+      <div class="section-head">
+        <div class="section-icon" style="background-color: var(--green);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3E3A39" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <h2 class="section-title">出發前準備 &amp; 住宿</h2>
+      </div>
+
+      <div class="card-box">
+        <div class="todo-add-row">
+          <input type="text" id="newTodoInput" class="todo-input" placeholder="新增待辦事項..." aria-label="新增待辦事項" />
+          <button type="button" id="addTodoBtn" class="todo-add-btn">新增</button>
+        </div>
+        <div id="todoList"></div>
+      </div>
+
+      <div class="hotel-grid" id="hotelList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Safe localStorage wrapper
+    const store = {
+      get(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製：' + text)).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製：' + text);
+      } catch (e) {
+        showToast('請手動複製：' + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Countdown
+    (function updateCountdown() {
+      const badge = document.getElementById('countdownBadge');
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const start = new Date(2026, 11, 15);
+      const end = new Date(2026, 11, 22);
+      const diffDays = Math.round((start - today) / 86400000);
+      if (diffDays > 0) {
+        badge.textContent = `✨ 出發倒數 ${diffDays} 天`;
+      } else if (today <= end) {
+        const dayNum = Math.round((today - start) / 86400000) + 1;
+        badge.textContent = `🎒 旅程進行中 · Day ${dayNum}`;
+      } else {
+        badge.textContent = '📸 2026 東北回憶收藏完成';
+      }
+    })();
+
+    // Category color helper
+    function catClass(cat) {
+      if (!cat) return 'cat-yellow';
+      if (/交通|航班|鐵道|報到|轉乘|退房|寄物|接駁|返台|租車/.test(cat)) return 'cat-blue';
+      if (/美食|早餐|午餐|晚餐|下午茶|宵夜|野餐/.test(cat)) return 'cat-coral';
+      if (/飯店|住宿|入住|購物|採買|逛街/.test(cat)) return 'cat-green';
+      return 'cat-yellow';
+    }
+
+    // Day SVG icons
+    const dayIcons = [
+      '<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M5 24l13-16 13 16H5Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.4" stroke-linejoin="round"/><circle cx="18" cy="20" r="3" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/></svg>',
+      '<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="14" width="24" height="14" rx="3" fill="#F2A497" stroke="#3E3A39" stroke-width="2.4"/><path d="M4 14h28M12 28v-6h4v6M20 28v-6h4v6" stroke="#3E3A39" stroke-width="2.2"/></svg>',
+      '<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M4 24h24c4 0 6-3 6-6s-4-5-8-5H8c-3 0-4 2-4 5v6Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="2.4"/><rect x="9" y="16" width="8" height="4" rx="1" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.8"/></svg>',
+      '<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M4 10l28-4" stroke="#3E3A39" stroke-width="2.4" stroke-linecap="round"/><path d="M18 8v5" stroke="#3E3A39" stroke-width="2.2"/><rect x="10" y="13" width="16" height="12" rx="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.4"/></svg>',
+      '<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M8 12h20M10 17h16M12 12v16M24 12v16" stroke="#F2A497" stroke-width="3.2" stroke-linecap="round"/><path d="M8 12h20M10 17h16M12 12v16M24 12v16" stroke="#3E3A39" stroke-width="1.4" stroke-linecap="round"/></svg>',
+      '<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="10" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.4"/><path d="M18 4v4M18 28v4M4 18h4M28 18h4" stroke="#3E3A39" stroke-width="2.4" stroke-linecap="round"/></svg>',
+      '<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><path d="M18 6v24M7 12l22 12M29 12L7 24" stroke="#3E3A39" stroke-width="2.4" stroke-linecap="round"/><circle cx="18" cy="18" r="4" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2"/></svg>',
+      '<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="7" y="11" width="22" height="17" rx="4" fill="#F2A497" stroke="#3E3A39" stroke-width="2.4"/><path d="M13 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3" stroke="#3E3A39" stroke-width="2.4"/><circle cx="14" cy="20" r="2.2" fill="#F6D27A" stroke="#3E3A39" stroke-width="1.5"/></svg>'
+    ];
+
+    // Full 8-Day Itinerary Data (100% from user's Google Sheet)
+    const daysData = [
+      {
+        day: 1, date: '12/15', week: '週二',
+        title: '抵達東京・赤坂舞台劇',
+        hotel: '三井花園飯店 五反田（Mitsui Garden Hotel Gotanda）',
+        items: [
+          { time: '06:30 - 07:30', cat: '機場報到', title: '桃園國際機場 T2 報到', detail: '抵達華航櫃台辦理登機報到與行李託運手續', note: '訂位 FCAQX5', copy: 'FCAQX5', status: '已確認' },
+          { time: '09:30 - 13:30', cat: '航班交通', title: '中華航空 CI100 航班', detail: 'TPE 桃園 09:30 ➔ NRT 成田 T2 13:30 (航程約 3h)', note: '機票 297-2423935278', copy: '297-2423935278', status: '已確認' },
+          { time: '13:30 - 15:20', cat: '鐵道交通', title: '成田機場 ➔ 京成 Skyliner 38號 ➔ 日暮里', detail: '13:30降落成田，辦理入境與提領行李，搭乘 Skyliner 38號直達日暮里 (15:18抵達，站內可買點心)', note: '京成 Skyliner', status: '待安排' },
+          { time: '15:25 - 16:05', cat: '市區交通', title: '日暮里 ➔ JR山手線 ➔ 五反田', detail: '日暮里站內轉乘 JR 山手線（品川・澀谷方向），約 16:02 抵達五反田站', note: 'JR / 交通IC卡', status: '待安排' },
+          { time: '16:05 - 16:30', cat: '飯店住宿', title: '三井花園飯店 五反田 入住 Check-in', detail: '辦理 Check-in、放置行李與稍作整裝休息（預計 16:30 前完成）', note: '預約 3952-9698-1997', copy: '3952-9698-1997', status: '預約完成' },
+          { time: '16:30 - 17:15', cat: '交通/入場', title: '五反田 ➔ 原宿/明治神宮前 ➔ 赤坂 ACT 劇場', detail: '五反田 ➔ 原宿/明治神宮前 ➔ 赤坂 ACT 劇場', note: '排隊租借字幕機', status: '待安排' },
+          { time: '18:15 - 21:55', cat: '娛樂展演', title: '舞台劇《哈利波特與被詛咒的孩子》', detail: 'TBS赤坂ACTシアター，SS席 1階 J列23/24番，演出長度約 3小時40分', note: '受付 00371164', copy: '00371164', status: '預約完成', must: true },
+          { time: '22:00 - 23:00', cat: '交通/夜間', title: '赤坂 ➔ 明治神宮前/原宿 ➔ 五反田飯店＆買宵夜', detail: '搭千代田線與山手線原路折返回五反田飯店，途中超商買宵夜零食，回房休息整備', note: '超商宵夜 / 休息', status: '待安排' }
+        ]
+      },
+      {
+        day: 2, date: '12/16', week: '週三',
+        title: '橫濱一日遊・丸之內夜景',
+        hotel: '三井花園飯店 五反田（Mitsui Garden Hotel Gotanda）',
+        items: [
+          { time: '07:30 - 08:30', cat: '美食品嚐', title: '五反田 SAISON bakery&coffee 早餐', detail: '飯店樓下享用現烤麵包與咖啡（07:00開門），08:30出發前往橫濱', note: '07:00開門', status: '已確認' },
+          { time: '08:30 - 09:45', cat: '景點漫步', title: '五反田 ➔ 橫濱・日本大通晨間散步', detail: '搭JR至橫濱轉港未來線至日本大通站（約09:15抵達），拍攝歐風歷史建築與晨間街景，09:45搭車返回橫濱站', note: 'JR / 交通IC卡', status: '待安排' },
+          { time: '10:00 - 12:40', cat: '購物漫遊', title: '橫濱站商圈逛街（高島屋 / Lumine / 寶可夢中心 / Niko And...）', detail: '10:00逛西口橫濱高島屋（可先買Vanilla Beans外帶盒並寄放置物櫃）；10:30轉往東口Lumine橫濱及丸井CITY 8F寶可夢中心橫濱；11:00前往Bay Quarter 3F逛Niko And...', note: '依各店開門時間動線', status: '待安排' },
+          { time: '13:00 - 14:30', cat: '美食品嚐', title: 'Center Grill 午餐 ＋ 寶可夢郵筒巡禮', detail: '搭車至櫻木町站步行至老牌洋食Center Grill午餐（避開午休尖峰）；餐後順路步行至橫濱櫻木郵局拍「波加曼郵筒」，過橋至橫濱市公所前拍「皮卡丘＆伊布郵筒」', note: '不需預約', status: '待安排' },
+          { time: '14:45 - 16:15', cat: '下午茶/伴手禮', title: '紅磚倉庫領整理券 ➔ Hammerhead 下午茶', detail: '14:45先至紅磚公園領取寶可夢聖誕樹「整理券（手環）」（搶16:00或16:30點燈後場次）；接著步行5分鐘至Yokohama Hammerhead 2F買Kurumicco Factory核桃餅乾，並在旁邊Vanilla Beans the Roastery看海景喝下午茶', note: '11:00起發整理券', status: '待安排' },
+          { time: '16:15 - 18:00', cat: '節慶活動', title: '橫濱紅磚倉庫聖誕市集・寶可夢聖誕點燈', detail: '依手環指定場次進入紅磚公園拍攝16:00點燈後的《寶可夢聖誕點燈 1025》主樹，並逛紅磚倉庫聖誕市集', note: '需憑整理券入場', status: '待安排', must: true },
+          { time: '18:30 - 21:00', cat: '交通/夜景', title: '櫻木町/馬車道 ➔ 東京車站・丸之內聖誕點燈', detail: '搭車返回東京車站（約35-40分鐘），於丸之內大廈與丸之內仲通散步拍攝香檳金聖誕樹與街景燈飾', note: 'JR / 交通IC卡', status: '待安排', must: true },
+          { time: '21:15 - 22:00', cat: '宵夜/採買', title: '大崎 六厘舍沾麵 ➔ LIFE 超市採買', detail: '搭山手線至大崎站吃六厘舍沾麵（營業至23:00，L.O. 22:30），餐後順路至旁邊LIFE超市（營業至23:00）採買隔日早餐與水果，返回五反田飯店休息', note: '記得帶購物袋', status: '待安排' }
+        ]
+      },
+      {
+        day: 3, date: '12/17', week: '週四',
+        title: '東京退房 ➔ 東北新幹線 ➔ 抵達青森',
+        hotel: '青森 ReLabo（ReLabo - Medical & Spa Hotel Aomori）',
+        items: [
+          { time: '07:30 - 08:25', cat: '退房/寄物', title: '五反田退房 ➔ 東京車站寄放行李 ➔ 新宿御苑前', detail: '07:30辦理退房，搭JR山手線至東京車站（約18分鐘）將大件行李存入置物櫃；轉乘東京Metro丸之內線至新宿御苑前站（約16分鐘）', note: '預約 3952-9698-1997', copy: '3952-9698-1997', status: '已確認' },
+          { time: '08:30 - 09:50', cat: '野餐賞秋', title: '一汁おにぎり 一粒万福 ➔ 新宿御苑野餐賞秋色', detail: '08:30至一粒万福新宿御苑店（08:00開門）外帶飯糰與味噌湯；09:00新宿御苑開園即入園，鋪野餐墊享用早餐並欣賞日本庭園與紅葉山晚紅楓葉', note: '記得帶野餐墊', status: '待安排' },
+          { time: '10:00 - 11:00', cat: '美食品嚐', title: 'Cafe Aaliya 法式吐司早午餐', detail: '步行約6-8分鐘至新宿三丁目Cafe Aaliya（09:30開門），10:00左右抵達避開午間排隊尖峰，享用招牌法式吐司', note: '不需預約', status: '待安排' },
+          { time: '11:00 - 12:15', cat: '購物漫遊', title: '新宿 LUMINE EST 女裝重點逛街', detail: '步行至JR新宿站東口直結LUMINE EST（11:00開門），主攻B1-4F日系女裝樓層，12:15搭JR山手線前往原宿（約5分鐘）', note: '11:00開門', status: '待安排' },
+          { time: '12:25 - 14:15', cat: '購物漫遊', title: '原宿 ➔ 貓街（Cat Street）➔ 澀谷 PARCO 重點巡禮', detail: '由北往南一筆畫重點快閃：and ST TOKYO、哈利波特原宿店、塔麻可吉、吉伊卡哇麵包店周邊區、Kiddy Land、Marimekko、貓街niko and... TOKYO、On Store、FREAK\'S STORE澀谷店，最後逛澀谷PARCO（6F任天堂/寶可夢中心）', note: '重點採買路線', status: '待安排' },
+          { time: '14:25 - 15:30', cat: '甜點伴手禮', title: '銀座 Akebono 本店買草莓大福', detail: '14:25從澀谷搭銀座線直達銀座站（約16分鐘），14:45抵達銀座あけぼの銀座本店購買14:00午後場次草莓大福（出發前再確認官方IG開賣時間），順逛銀座中央通', note: '14:00午後開賣', status: '待安排' },
+          { time: '15:45 - 17:45', cat: '購物/便當', title: '東京車站一番街逛街 ＋ 取行李＆買新幹線便當', detail: '步行至東京車站八重洲側，15:45-17:15留足1.5小時逛東京車站一番街；17:15-17:55取回置物櫃大件行李，至駅弁屋祭或大丸百貨B1買新幹線晚餐便當', note: '保留1小時以上', status: '待安排' },
+          { time: '18:20 - 21:37', cat: '鐵道交通', title: '東北新幹線 はやぶさ 37號（トクだ値50%OFF）', detail: '東京站 18:20 發車 ➔ 新青森站 21:37 抵達（8号車 5番D/E席，兩人總計 17,900 円，出發前需綁定兩人交通IC卡號）', note: '予約 E38714', copy: 'E38714', status: '已確認', must: true },
+          { time: '21:45 - 22:15', cat: '飯店住宿', title: '青森 ReLabo 入住 Check-in', detail: '轉乘 JR 至青森市區飯店辦理 Check-in 並休息整備', note: '飯店預約', status: '預約完成' }
+        ]
+      },
+      {
+        day: 4, date: '12/18', week: '週五',
+        title: '青森一日漫遊與自然探索',
+        hotel: '青森 ReLabo（ReLabo - Medical & Spa Hotel Aomori）',
+        items: [
+          { time: '07:30 - 08:00', cat: '運況確認', title: '★八甲田纜車 運行狀態確認', detail: '晨間查詢官網確認纜車運行與天氣（強風風速>25m/s停駛；若停駛則改為市區備案）', note: '官網即時運況', status: '待安排' },
+          { time: '08:10 - 09:10', cat: '預約巴士', title: 'JR巴士東北 はっこうだ2號', detail: '青森站東口⑪ 08:10發 ➔ 八甲田ロープウェー駅前 09:10抵達（不買 JR Pass，單程車資 1,290 円/人，出示預約信）', note: '預約 44779162', copy: '44779162', status: '預約完成' },
+          { time: '09:10 - 12:15', cat: '自然景觀', title: '八甲田山空中纜車・樹冰絕景', detail: '山麓站現場購票（來回約¥2,500/人），搭纜車至山頂公園站（標高1,324m）欣賞樹冰雪景與展望台巡禮', note: '現場購票', status: '待安排', must: true },
+          { time: '12:15 - 15:00', cat: '名湯景觀', title: '酸湯溫泉・地獄沼漫步', detail: '若有餘裕轉乘巴士至酸湯溫泉觀賞地獄沼噴氣景觀，搭13:30或14:50末班巴士下山', note: '末班14:50發', status: '待安排' },
+          { time: '16:00 - 18:45', cat: '商圈/晚餐', title: '青森站周遭商圈與晚餐（A-FACTORY／睡魔之家／鄉土料理）', detail: '返抵青森站展開周邊逛街行程：A-FACTORY 蘋果伴手禮、睡魔之家 WARASSE，品嚐青森在地鄉土料理晚餐', note: '市區自由行', status: '待安排' },
+          { time: '19:00 - 19:30', cat: '節慶煙火', title: '青森港 ASPAM 聖誕市集冬花火（19:00 施放打上花火）', detail: '於青森縣觀光物產館 ASPAM 聖誕市集會場觀賞 19:00 施放的冬季煙火', note: '19:00 施放', status: '待安排', must: true }
+        ]
+      },
+      {
+        day: 5, date: '12/19', week: '週六',
+        title: '田澤湖雪景半日遊・盛岡散策＆盛樓閣',
+        hotel: '盛岡 JR 大都會飯店（本館）（Hotel Metropolitan Morioka）',
+        items: [
+          { time: '07:45 - 08:15', cat: '鐵道交通', title: '青森 ➔ JR 奧羽本線 ➔ 新青森站', detail: '從青森 ReLabo 退房步行至青森站，搭乘奧羽本線前往新青森站（車程約6分，刷交通 IC 卡）', note: '交通IC卡', status: '待安排' },
+          { time: '08:29 - 09:21', cat: '鐵道交通', title: '新青森 ➔ 東北新幹線 はやぶさ 50号 ➔ 盛岡', detail: '搭乘 08:29 新幹線南下盛岡（車程52分，4号車 20番D/E席，末排可放大型行李）。⚠️ 實體紙本票，需於 12/17-18 站內售票機輸入取票代碼單獨印出（切勿按一括受取）', note: '予約 E68448 / 取票 33222471600521238', copy: '33222471600521238', status: '預約完成' },
+          { time: '09:21 - 09:46', cat: '站內轉乘/寄物', title: '盛岡站新幹線轉乘（大件行李留置站內或飯店）', detail: '轉乘僅 25 分鐘且兩段皆實體票，不需出剪票口可直接轉乘；建議由一人出剪票口將大件行李寄放站內大型置物櫃（約8分完成，16:30取回再進飯店）或快步送至直結南口的本館櫃台', note: '盛岡大都會本館', status: '預約完成' },
+          { time: '09:46 - 10:25', cat: '鐵道交通', title: '盛岡 ➔ 秋田新幹線 こまち 3号 ➔ 田澤湖', detail: '搭乘 09:46 秋田新幹線前往田澤湖（車程39分，12号車 8番A/B席，總額 4,200円）。⚠️ 實體紙本票，需提前單獨印出', note: '予約 E33912 / 取票 33222489440521228', copy: '33222489440521228', status: '預約完成' },
+          { time: '10:30 - 11:05', cat: '租車自駕', title: 'Toyota Rent-a-Car 田沢湖店 取車出發', detail: '出站步行2分至門市（仙北市田沢湖生保内字男坂9-2，TEL: 0187-43-2100）。C1禁煙車、4WD指定、AT、含CDW＋NOC安心W方案（現場付 9,398円）。備妥台灣駕照正本＋日文譯本＋護照，順時針前往湖畔', note: '予約 98182437000', copy: '98182437000', status: '預約完成', must: true },
+          { time: '11:05 - 11:35', cat: '湖畔景點', title: '御座石神社（湖畔朱紅鳥居雪景）', detail: '停留約30分，拍攝湖岸白雪與朱紅鳥居對比（推薦 15-35mm 廣角端）', note: '田澤湖自駕', status: '待安排', must: true },
+          { time: '11:50 - 12:30', cat: '湖畔景點', title: '潟尻・辰子像 ＆ 浮木神社', detail: '沿湖畔北岸開往潟尻（車程約15分），停留約40分拍攝金色辰子像與遠方雪山倒影（推薦 70-200mm 長焦端）並參拜浮木神社', note: '田澤湖自駕', status: '待安排' },
+          { time: '12:30 - 13:45', cat: '湖畔午餐', title: '田澤湖共濟會館周邊 鄉土午餐', detail: '開往南岸白濱／春山一帶（お食事処 湖畔 或 たつこ茶屋），享用比內地雞親子丼、稻庭烏龍麵或烤米棒鍋', note: '田澤湖自駕', status: '待安排' },
+          { time: '13:45 - 14:55', cat: '彈性散策/還車', title: '白濱湖岸 / 思い出の潟分校 ➔ 加油還車', detail: '視雪況於白濱拍秋田駒岳全景或訪木造校舍「思い出の潟分校」。14:35 前至站前加油站加滿油（留收據），14:45 前回 Toyota 田沢湖店完成還車（15:00截止）', note: '予約 98182437000', copy: '98182437000', status: '預約完成' },
+          { time: '15:12 - 15:48', cat: '鐵道交通', title: '田澤湖 ➔ 秋田新幹線 こまち 28号 ➔ 盛岡', detail: '步行3分進站搭乘 15:12 新幹線返回盛岡（車程36分，13号車 2番C/D席）。⚠️ 實體紙本票，需提前單獨印出', note: '予約 E79606 / 取票 33222427155521218', copy: '33222427155521218', status: '預約完成' },
+          { time: '15:55 - 16:30', cat: '黃昏攝影', title: '開運橋 搶拍岩手山日落藍調（Blue Hour）', detail: '15:48 抵站先不領行李，帶相機直奔東口前開運橋（步行3分），把握 16:15 日落前後黃金30分鐘拍攝北上川與岩手山色溫', note: '日落約 16:15', status: '待安排' },
+          { time: '16:30 - 17:30', cat: '飯店入住', title: '盛岡 JR 大都會飯店（本館）Check-in ＆ 整備', detail: '取回置物櫃行李並步行3分至直結南口的本館辦理入住，稍作休息並卸下重裝鏡頭，換輕裝出門', note: '本館預約完成', status: '預約完成' },
+          { time: '17:30 - 19:45', cat: '夜間建築', title: '岩手銀行紅磚館 夜拍 ＆ 大通商店街', detail: '搭計程車約5分（或步行15分）至岩手銀行赤レンガ館拍攝夜間大正浪漫點燈，順逛大通／菜園商店街藥妝伴手禮，19:45 返回盛岡站前', note: '夜間點燈', status: '待安排' },
+          { time: '20:00 - 21:30', cat: '預約晚餐', title: '燒肉・冷麵 盛樓閣（盛岡站前名店）', detail: '位於盛岡站正對面2樓（距飯店步行2分），享用盛岡冷麵與前澤牛／黑毛和牛燒肉（電話訂位 019-654-8752）', note: '20:00 晚餐', status: '待安排', must: true }
+        ]
+      },
+      {
+        day: 6, date: '12/20', week: '週日',
+        title: '盛岡南下 ➔ 仙台逛街 ➔ 光之樂章 ➔ 閣牛舌',
+        hotel: '仙台東JR大都會酒店（Hotel Metropolitan Sendai East）',
+        items: [
+          { time: '09:50 - 10:29', cat: '鐵道交通', title: '盛岡 ➔ 東北新幹線 はやぶさ 12号 ➔ 仙台站', detail: '盛岡 JR 大都會飯店（本館）退房後搭乘 09:50 新幹線南下仙台（車程39分，4号車 8番D/E席，大人2名共 13,800円已付款）。⚠️ 實體紙本票，需於出發前至指定席券売機輸入取票代碼印出', note: '予約 E60244 / 取票 33272569818521218', copy: '33272569818521218', status: '預約完成' },
+          { time: '10:30 - 11:15', cat: '飯店寄物', title: '仙台東 JR 大都會飯店 寄放行李', detail: '出站步行約2分鐘至東口直結飯店櫃台免費寄放所有大件行李，兩手空空開始逛街', note: '入住預約完成', status: '預約完成' },
+          { time: '11:30 - 15:00', cat: '逛街購物', title: '仙台站前商圈集中採買（S-PAL 仙台 ＆ PARCO1）', detail: '兩館直結仙台站免吹冷風，集中攻略鎖定店鋪（PARCO1：3F寶可夢中心、7F鋼彈/海賊王/一番賞/Capcom/Graniph、8F吉伊卡哇/JUMP SHOP/蠟筆小新；S-PAL本館/東館：MUJI、niko and...、UNITED ARROWS、LOWRYS FARM、SNOOPY TOWN、PLAZA、UR、FREAK\'S STORE 等），中間於站內或百貨美食街午餐', note: '詳見下方逛街清單', status: '待安排' },
+          { time: '15:00 - 17:30', cat: '飯店入住', title: '仙台東 JR 大都會飯店 Check-in ＆ 戰利品整備', detail: '辦理進房領回行李並卸下第一波戰利品稍作休息，傍晚輕裝出發賞燈', note: '飯店預約完成', status: '預約完成' },
+          { time: '18:00 - 19:35', cat: '節慶夜景', title: '定禪寺通「2026 仙台光之樂章」點燈', detail: '步行或搭地鐵至定禪寺通欣賞櫸木並木香檳金燈飾（18:00 點燈，18:30 與 19:00 各有 Starlight Wink 全街重亮儀式），19:35 前散步前往名掛丁（約12-15分）', note: '18:00 點燈', status: '待安排', must: true },
+          { time: '20:00 - 21:30', cat: '預約晚餐', title: '牛たん料理 閣 名掛丁店（仙台名物牛舌）', detail: '已訂妥 20:00 兩人位（地址：青葉區中央 1-7-2 2F）。用餐限時 90 分鐘，逾時 15 分取消；24 小時內取消收 4,000 円/人', note: '確認碼 J45GHQ', copy: 'J45GHQ', status: '預約完成', must: true }
+        ]
+      },
+      {
+        day: 7, date: '12/21', week: '週一',
+        title: '天候四軌彈性日 ＋ 仔虎米澤牛燒肉',
+        hotel: '仙台東JR大都會酒店（Hotel Metropolitan Sendai East）',
+        isFlexDay: true,
+        items: [
+          { time: '07:00 - 09:00', cat: '天候決策', title: '查看藏王/山形/仙台即時天氣與攝影機雪況（四軌彈性）', detail: '無需提前劃位，全天交通刷 Suica 隨到隨搭：【A 藏王追雪】看即時鏡頭有雪且纜車開放即出發【B 山寺雪景】山寺有積雪時前往【C 無雪乾冷】走松島海岸＋塩竈神社半日遊【D 陰雨強風】留守仙台市區深度逛街', note: '交通IC卡', status: '待安排', track: 'all' },
+          { time: '07:30 - 17:40', cat: '彈性一日遊', title: '【選項A・藏王追雪】仙台 ➔ JR仙山線 ➔ 山形 ➔ 09:20 山交巴士Z90 ➔ 藏王溫泉纜車雪景', detail: '07:30 搭 JR 仙山線往山形（09:05前抵）➔ 山形站前1號站牌搭 09:20 山交巴士 Z90 線（09:57 抵藏王溫泉巴士總站）➔ 搭藏王纜車上地藏山頂站拍雪原樹掛（穿簡易冰爪、電池放貼身口袋保溫）＋溫泉街午餐 ➔ 搭 14:20 或 15:20 巴士下山轉仙山線返抵仙台（約 16:40 或 17:40 抵）', note: '仙山線+Z90巴士 Suica', status: '待安排', track: 'A', must: true },
+          { time: '09:00 - 14:30', cat: '彈性半日遊', title: '【選項B・山寺雪景】山寺立石寺雪景半日遊', detail: '搭 09:11 JR 仙山線快速（10:05 抵山寺，860円/人）➔ 穿簡易冰爪登 1,015 階至五大堂拍水墨雪景（入山券 500円僅收現金）➔ 參道老店吃山形板蕎麥麵與玉蒟蒻 ➔ 搭 13:09 或 14:09 仙山線返抵仙台', note: '仙山線 ¥860', status: '待安排', track: 'B' },
+          { time: '09:00 - 14:30', cat: '彈性半日遊', title: '【選項C・無雪乾冷備案】仙台朝市 ➔ 塩竈神社 ➔ 松島海岸半日遊', detail: '早上逛仙台朝市吃海鮮丼/炸可樂餅 ➔ 搭 JR 仙石線至本塩釜站參拜陸奧一之宮「塩竈神社」➔ 續搭仙石線至松島海岸站散步五大堂、福浦橋、瑞嚴寺與品嚐烤牡蠣，約 14:30 搭仙石線返回仙台', note: '仙石線 Suica', status: '待安排', track: 'C' },
+          { time: '10:00 - 17:30', cat: '彈性/午後逛街', title: '【選項D・雨雪備案 / 午後補貨】仙台市區深度逛街採買', detail: '若遇陰雨或半日遊午後返抵仙台，續逛 S-PAL、PARCO1/2、一番町有頂棚拱廊商店街、藥妝與伴手禮一次買齊，中間回飯店放戰利品休息', note: '詳見下方逛街清單', status: '待安排', track: 'D' },
+          { time: '18:00 - 20:00', cat: '預約美食', title: '★仔虎 仙台站前店（米澤牛燒肉）', detail: '山形黑毛和牛・米澤牛燒肉，2名，雙人座位，現場點菜', note: '預約 18:00 (2名)', status: '預約完成', track: 'all', must: true }
+        ]
+      },
+      {
+        day: 8, date: '12/22', week: '週二',
+        title: '退房 ➔ 牛舌司 ➔ 虎航 IT255 返台',
+        hotel: '返抵台灣（溫暖的家）',
+        items: [
+          { time: '10:00 - 11:00', cat: '飯店退房', title: '仙台東JR大都會酒店 退房', detail: '辦理退房手續，行李寄放飯店櫃檯後展開最後半日市區巡禮', note: '飯店預約', status: '已確認' },
+          { time: '11:30 - 13:00', cat: '人氣午餐', title: '★午餐預計：牛舌司（牛たん 司）', detail: '造訪排隊名店享用炭火厚切牛舌套餐與牛舌香腸（現場候位）', note: '人氣名店', status: '待安排', must: true },
+          { time: '午後自由時段', cat: '午後採買', title: '仙台站 S-PAL 伴手禮採購 / 萩之月 / 毛豆泥奶昔', detail: '留白時段供自由安排與彈性調整 ➔ 可對照下方「仙台車站周邊逛街清單」（S-PAL 伴手禮／毛豆泥奶昔採買）', note: '自由調整', status: '待安排' },
+          { time: '16:45 - 17:30', cat: '交通接駁', title: '仙台站 ➔ 仙台機場 Access 線', detail: '取回行李後搭乘仙台機場線鐵道直達仙台機場 (車程約 25 分鐘)', note: '鐵道車票', status: '已確認' },
+          { time: '17:30 - 19:00', cat: '機場報到', title: '仙台機場 (SDJ) T1 虎航櫃台報到', detail: '於起飛前 2 小時辦理報到、行李託運 (20kg×2) 與出境檢查', note: '訂位 O4UESF', copy: 'O4UESF', status: '已確認' },
+          { time: '19:40 - 23:00', cat: '航班返台', title: '台灣虎航 IT255 航班返台', detail: 'SDJ 仙台 19:40 ➔ TPE 桃園 23:00 (座席 2E/2F，費用 ¥44,280)', note: '訂位 O4UESF', copy: 'O4UESF', status: '已確認' }
+        ]
+      }
+    ];
+
+    // Sendai Shopping List (Columns I-N)
+    const shopData = [
+      { id: 'spal-b1', mall: 'S-PAL 仙台', wing: '本館', floor: 'B1F', name: '利久牛舌、Mister Donut、KALDI 咖啡農莊', desc: '美食餐廳／甜點伴手禮／食品', must: false },
+      { id: 'spal-1f', mall: 'S-PAL 仙台', wing: '本館', floor: '1F', name: 'MUJI 無印良品、niko and...、星巴克', desc: '生活雜貨／服飾休閒／咖啡', must: false },
+      { id: 'spal-2f', mall: 'S-PAL 仙台', wing: '本館', floor: '2F', name: 'REDYAZEL、UNITED ARROWS', desc: '日系女裝／流行選物品牌', must: false },
+      { id: 'spal-3f', mall: 'S-PAL 仙台', wing: '本館', floor: '3F', name: 'LOWRYS FARM、SNOOPY TOWN、Honeys、PLAZA、SM2、扭蛋區', desc: '流行服飾／卡通生活雜貨／扭蛋', must: false },
+      { id: 'spal-e2', mall: 'S-PAL 仙台', wing: '東館', floor: '2F', name: '喜久水庵 毛豆茶寮（ずんだ茶寮）、成城石井', desc: '名物伴手禮／精緻超市（必買毛豆泥奶昔）', must: true },
+      { id: 'spal-e3', mall: 'S-PAL 仙台', wing: '東館', floor: '3F', name: "URBAN RESEARCH (UR)、FREAK'S STORE", desc: '日系潮流選品／男裝女裝服飾', must: false },
+      { id: 'spal-2-2f', mall: 'S-PAL 仙台', wing: 'Ⅱ', floor: '2F', name: 'Afternoon Tea TEAROOM / LIVING', desc: '下午茶輕食甜點／生活日用雜貨', must: false },
+      { id: 'parco-b1', mall: '仙台 PARCO 1', wing: '本館', floor: 'B1F', name: 'NATURAL KITCHEN', desc: '日系生活居家雜貨／平價餐具', must: false },
+      { id: 'parco-3f', mall: '仙台 PARCO 1', wing: '本館', floor: '3F', name: 'Pokémon Center 仙台（寶可夢中心）', desc: '寶可夢官方旗艦店／東北限定周邊', must: true },
+      { id: 'parco-4f', mall: '仙台 PARCO 1', wing: '本館', floor: '4F', name: 'atmos', desc: '潮流球鞋／運動休閒服飾', must: false },
+      { id: 'parco-6f', mall: '仙台 PARCO 1', wing: '本館', floor: '6F', name: 'Kastane', desc: '日系人氣氣質女裝／時尚配件', must: false },
+      { id: 'parco-7f', mall: '仙台 PARCO 1', wing: '本館', floor: '7F', name: '鋼彈專賣、航海王 One Piece、一番賞官方店、Capcom Store、西村優志、扭蛋區、Graniph', desc: '動漫模型／扭蛋／遊戲周邊／聯名服飾', must: true },
+      { id: 'parco-8f', mall: '仙台 PARCO 1', wing: '本館', floor: '8F', name: '吉伊卡哇（Chiikawa LAND）、JUMP SHOP、蠟筆小新官方店', desc: '人氣熱門 IP 周邊／JUMP 動漫官方專門店', must: true }
+    ];
+
+    // Default Prep Todos (extracted from spreadsheet reminders)
+    const defaultTodos = [
+      { id: 't1', text: '東北新幹線 はやぶさ 37號 (E38714)：出發前綁定兩人交通 IC 卡號', done: false },
+      { id: 't2', text: '12/17–18 售票機「單獨印出」4張紙本票（切勿按一括受取）：E68448 / E33912 / E79606 / E60244', done: false },
+      { id: 't3', text: '田澤湖 Toyota 租車 (98182437000)：備妥台灣駕照正本＋日文譯本＋護照', done: false },
+      { id: 't4', text: '銀座 Akebono 草莓大福：出發前確認官方 IG 14:00 午後開賣時間', done: false },
+      { id: 't5', text: '行前打包：野餐墊（新宿御苑）、購物袋（LIFE超市）、簡易冰爪（藏王/山寺）', done: false },
+      { id: 't6', text: 'Day 4 八甲田纜車：12/18 07:30 查詢官網即時運況（強風 >25m/s 停駛）', done: false }
+    ];
+
+    // Hotels
+    const hotelsData = [
+      { dates: '12/15 – 12/17 (2晚)', name: '三井花園飯店 五反田', sub: 'Mitsui Garden Hotel Gotanda · 預約 3952-9698-1997', query: 'Mitsui Garden Hotel Gotanda Tokyo' },
+      { dates: '12/17 – 12/19 (2晚)', name: '青森 ReLabo', sub: 'ReLabo - Medical & Spa Hotel Aomori', query: 'ReLabo Medical Spa Hotel Aomori' },
+      { dates: '12/19 – 12/20 (1晚)', name: '盛岡 JR 大都會飯店（本館）', sub: 'Hotel Metropolitan Morioka · 南口直結', query: 'Hotel Metropolitan Morioka' },
+      { dates: '12/20 – 12/22 (2晚)', name: '仙台東 JR 大都會酒店', sub: 'Hotel Metropolitan Sendai East · 東口直結', query: 'Hotel Metropolitan Sendai East' }
+    ];
+
+    let activeDay = 1;
+    let activeTrack = 'all';
+    let shopFilter = 'all';
+    let shopChecked = store.get('tohoku_shop_checked', {});
+    let todos = store.get('tohoku_todos', defaultTodos);
+
+    function renderDayTabs() {
+      const container = document.getElementById('dayTabs');
+      container.innerHTML = daysData.map(d => `
+        <button type="button" class="day-tab ${d.day === activeDay ? 'active' : ''}" data-day="${d.day}" role="tab" aria-selected="${d.day === activeDay}">
+          <svg class="day-tab-mascot" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <circle cx="14" cy="14" r="11" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5"/>
+            <circle cx="10.5" cy="13" r="1.6" fill="#3E3A39"/>
+            <circle cx="17.5" cy="13" r="1.6" fill="#3E3A39"/>
+            <path d="M11 17c1.5 1.5 4.5 1.5 6 0" stroke="#3E3A39" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="day-tab-num">${d.date}</span>
+          <span class="day-tab-week">${d.week}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderDayContent() {
+      const d = daysData.find(x => x.day === activeDay);
+      const container = document.getElementById('dayContent');
+      const items = d.isFlexDay && activeTrack !== 'all'
+        ? d.items.filter(it => it.track === 'all' || it.track === activeTrack)
+        : d.items;
+
+      const trackHtml = d.isFlexDay ? `
+        <div class="track-filter-box">
+          <span class="track-filter-label">❄️ 12/21 天候四軌彈性切換（全刷 Suica 隨到隨搭）：</span>
+          <div class="track-pills" id="trackPills">
+            <button type="button" class="track-pill ${activeTrack === 'all' ? 'active' : ''}" data-track="all">全部方案</button>
+            <button type="button" class="track-pill ${activeTrack === 'A' ? 'active' : ''}" data-track="A">A 藏王追雪</button>
+            <button type="button" class="track-pill ${activeTrack === 'B' ? 'active' : ''}" data-track="B">B 山寺雪景</button>
+            <button type="button" class="track-pill ${activeTrack === 'C' ? 'active' : ''}" data-track="C">C 松島塩竈</button>
+            <button type="button" class="track-pill ${activeTrack === 'D' ? 'active' : ''}" data-track="D">D 仙台市區</button>
+          </div>
+        </div>
+      ` : '';
+
+      const timelineHtml = items.map(it => {
+        const isDone = it.status === '已確認' || it.status === '預約完成';
+        return `
+          <div class="tl-item ${it.must ? 'must' : ''}">
+            <div class="tl-dot"></div>
+            <div class="tl-card">
+              <div class="tl-top">
+                <div class="tl-left-tags">
+                  <span class="tl-time">${it.time}</span>
+                  <span class="cat-tag ${catClass(it.cat)}">${it.cat}</span>
+                  ${it.must ? '<span class="must-badge">★ 必去</span>' : ''}
+                </div>
+                <span class="status-badge ${isDone ? 'done' : ''}">${it.status}</span>
+              </div>
+              <h3 class="tl-title">${it.title}</h3>
+              <p class="tl-detail">${it.detail}</p>
+              <div class="tl-footer">
+                <span class="tl-note">📝 ${it.note}</span>
+                ${it.copy ? `<button type="button" class="copy-btn" data-copy="${it.copy}">複製代號 📋</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="day-banner pop">
+          <div class="day-banner-svg">${dayIcons[d.day - 1]}</div>
+          <div class="day-banner-info">
+            <span class="day-badge">Day ${d.day} · ${d.date} (${d.week})</span>
+            <h3 class="day-banner-title">${d.title}</h3>
+            <div class="day-hotel">🏨 <span>${d.hotel}</span></div>
+          </div>
+        </div>
+        ${trackHtml}
+        <div class="timeline">${timelineHtml}</div>
+      `;
+    }
+
+    function renderShopping() {
+      const list = document.getElementById('shopList');
+      const progress = document.getElementById('shopProgress');
+      const doneCount = shopData.filter(s => shopChecked[s.id]).length;
+      progress.textContent = `已逛 ${doneCount} / ${shopData.length}`;
+
+      const filtered = shopData.filter(s => {
+        if (shopFilter === 'must') return s.must;
+        if (shopFilter === 'spal') return s.mall === 'S-PAL 仙台';
+        if (shopFilter === 'parco') return s.mall === '仙台 PARCO 1';
+        return true;
+      });
+
+      list.innerHTML = filtered.map(s => {
+        const isChecked = !!shopChecked[s.id];
+        return `
+          <div class="shop-item ${isChecked ? 'checked' : ''}" data-shop-id="${s.id}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+            <div class="custom-check">${isChecked ? '✓' : ''}</div>
+            <div>
+              <div class="shop-meta">
+                <span class="floor-badge">${s.mall} ${s.wing} · ${s.floor}</span>
+                ${s.must ? '<span class="must-badge">⭐ 必逛</span>' : ''}
+              </div>
+              <div class="shop-name">${s.name}</div>
+              <div class="shop-desc">${s.desc}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTodos() {
+      const list = document.getElementById('todoList');
+      list.innerHTML = todos.map(t => `
+        <div class="todo-item ${t.done ? 'checked' : ''}" data-todo-id="${t.id}" role="checkbox" aria-checked="${t.done}" tabindex="0">
+          <div class="custom-check">${t.done ? '✓' : ''}</div>
+          <div class="todo-text">${t.text}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderHotels() {
+      const list = document.getElementById('hotelList');
+      list.innerHTML = hotelsData.map(h => `
+        <article class="hotel-card">
+          <div>
+            <span class="hotel-dates">${h.dates}</span>
+            <h3 class="hotel-name">${h.name}</h3>
+            <div class="hotel-sub">${h.sub}</div>
+          </div>
+          <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.query)}" target="_blank" rel="noopener noreferrer">地圖 ↗</a>
+        </article>
+      `).join('');
+    }
+
+    // Event Delegation
+    document.getElementById('dayTabs').addEventListener('click', e => {
+      const btn = e.target.closest('.day-tab');
+      if (!btn) return;
+      activeDay = Number(btn.dataset.day);
+      renderDayTabs();
+      renderDayContent();
+    });
+
+    document.getElementById('dayContent').addEventListener('click', e => {
+      const trackBtn = e.target.closest('.track-pill');
+      if (trackBtn) {
+        activeTrack = trackBtn.dataset.track;
+        renderDayContent();
+        return;
+      }
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy);
+      }
+    });
+
+    document.getElementById('flights').addEventListener('click', e => {
+      const copyBtn = e.target.closest('.copy-btn');
+      if (copyBtn) copyText(copyBtn.dataset.copy);
+    });
+
+    document.getElementById('shopFilters').addEventListener('click', e => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+      shopFilter = btn.dataset.filter;
+      document.querySelectorAll('#shopFilters .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderShopping();
+    });
+
+    document.getElementById('shopList').addEventListener('click', e => {
+      const item = e.target.closest('.shop-item');
+      if (!item) return;
+      const id = item.dataset.shopId;
+      shopChecked[id] = !shopChecked[id];
+      store.set('tohoku_shop_checked', shopChecked);
+      renderShopping();
+    });
+
+    document.getElementById('todoList').addEventListener('click', e => {
+      const item = e.target.closest('.todo-item');
+      if (!item) return;
+      const id = item.dataset.todoId;
+      todos = todos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      store.set('tohoku_todos', todos);
+      renderTodos();
+    });
+
+    function addTodo() {
+      const input = document.getElementById('newTodoInput');
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push({ id: 'u-' + Date.now(), text, done: false });
+      store.set('tohoku_todos', todos);
+      input.value = '';
+      renderTodos();
+      showToast('已新增待辦事項');
+    }
+
+    document.getElementById('addTodoBtn').addEventListener('click', addTodo);
+    document.getElementById('newTodoInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') addTodo();
+    });
+
+    // Nav highlight on click
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Initial Render
+    renderDayTabs();
+    renderDayContent();
+    renderShopping();
+    renderTodos();
+    renderHotels();
+  </script>
+</body>
+</html>
