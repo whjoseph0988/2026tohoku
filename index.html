@@ -2282,9 +2282,7 @@
           store.set('tohoku_buy_synced_at', syncedAt);
           store.set('tohoku_buy_checked', buyChecked);
           updateSyncLabel(`已與試算表同步 ${parsed.length} 項（${syncedAt}）`);
-          document.getElementById('buySyncBtn').addEventListener('click', () => syncBuyFromSheet(true));
-    renderBuyList();
-    syncBuyFromSheet(false);
+          renderBuyList();
           if (manual) showToast(`已同步試算表共 ${parsed.length} 項！`);
         }
       } catch (err) {
@@ -2436,7 +2434,9 @@
     });
 
     // Initial Render
+    document.getElementById('buySyncBtn').addEventListener('click', () => syncBuyFromSheet(true));
     renderBuyList();
+    syncBuyFromSheet(false);
     renderDayTabs();
     renderDayContent();
     renderShopping();
