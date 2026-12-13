@@ -1466,6 +1466,116 @@
       margin: 14px 0 10px;
     }
 
+    /* Bus Timetable Drawer */
+    .bus-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--green);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .bus-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background-color: #F4FAF0;
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+    }
+
+    .bus-box.open {
+      display: block;
+      animation: cardPop 0.25s ease;
+    }
+
+    .bus-dir-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 8px 0 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .bus-dir-title:first-child {
+      margin-top: 0;
+    }
+
+    .bus-table-wrap {
+      overflow-x: auto;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      background: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .bus-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .bus-table th {
+      background: #FFF2CC;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 6px 6px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .bus-table td {
+      padding: 6px 6px;
+      border-bottom: 1px dashed rgba(62, 58, 57, 0.2);
+      color: var(--ink);
+    }
+
+    .bus-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .bus-table tr.bus-hi {
+      background: #FFF9E6;
+      font-weight: 700;
+    }
+
+    .bus-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--ink);
+      background: var(--yellow);
+      margin-left: 3px;
+    }
+
+    .bus-badge.last {
+      background: var(--coral);
+    }
+
+    .bus-tips {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      background: #FFFFFF;
+      border: 1.8px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
     /* Aomori Pocket Spots Drawer */
     .spots-toggle-btn {
       display: inline-flex;
@@ -1998,6 +2108,25 @@
     ];
 
     // Full 8-Day Itinerary Data (100% from user's Google Sheet)
+    const hakkodaBusData = {
+      url: 'https://www.jrbustohoku.co.jp/route/11/283/',
+      outbound: [
+        { name: '2號', tag: '已預約', tagCls: '', aomori: '08:10', shinaomori: '—', ropeway: '09:10', sukayu: '09:25', hi: true },
+        { name: '4號', tag: '', tagCls: '', aomori: '09:20', shinaomori: '09:40', ropeway: '10:45', sukayu: '11:00', hi: false },
+        { name: '6號', tag: '轉酸湯', tagCls: '', aomori: '10:50', shinaomori: '11:10', ropeway: '12:15', sukayu: '12:30', hi: true }
+      ],
+      inbound: [
+        { name: '1號', tag: '', tagCls: '', sukayu: '10:55', ropeway: '11:08', aomori: '12:03', shinaomori: '12:18', hi: false },
+        { name: '3號', tag: '可搭', tagCls: '', sukayu: '13:30', ropeway: '13:43', aomori: '14:38', shinaomori: '14:53', hi: true },
+        { name: '5號', tag: '末班', tagCls: 'last', sukayu: '14:50', ropeway: '15:03', aomori: '15:58', shinaomori: '16:13', hi: true }
+      ],
+      tips: [
+        '去程（青森駅東口⑪／新青森站上車）採預約制；<strong>纜車站前 ➔ 酸ヶ湯温泉（¥460）免預約</strong>，直接排隊搭 6 號（12:15 發 ➔ 12:30 抵）即可。',
+        '回程（酸ヶ湯温泉 ➔ 青森駅，¥1,570）<strong>全班次免預約</strong>，現場依排隊順序上車，務必留意 <strong>14:50 末班車</strong>。',
+        '可用現金或 Suica 下車支付；⚠️ 車上無法兌換 1 萬／5 千円大鈔，IC 卡加值也不找零，請先儲值或備妥千円鈔與硬幣。'
+      ]
+    };
+
     const daysData = [
       {
         day: 1, date: '12/15', week: '週二',
@@ -2051,9 +2180,9 @@
         hotel: '青森 ReLabo（ReLabo - Medical & Spa Hotel Aomori）',
         items: [
           { time: '07:30 - 08:00', cat: '運況確認', title: '★八甲田纜車 運行狀態確認', detail: '晨間查詢官網確認纜車運行與天氣（強風風速>25m/s停駛；若停駛則改為市區備案）', note: '官網即時運況', status: '待安排' },
-          { time: '08:10 - 09:10', cat: '預約巴士', title: 'JR巴士東北 はっこうだ2號', detail: '青森站東口⑪ 08:10發 ➔ 八甲田ロープウェー駅前 09:10抵達（不買 JR Pass，單程車資 1,290 円/人，出示預約信）', note: '預約 44779162', copy: '44779162', status: '預約完成' },
+          { time: '08:10 - 09:10', cat: '預約巴士', title: 'JR巴士東北 はっこうだ2號', detail: '青森站東口⑪ 08:10發 ➔ 八甲田ロープウェー駅前 09:10抵達（不買 JR Pass，單程車資 1,290 円/人，出示預約信）', note: '預約 44779162', copy: '44779162', status: '預約完成', bus: true },
           { time: '09:10 - 12:15', cat: '自然景觀', title: '八甲田山空中纜車・樹冰絕景', detail: '山麓站現場購票（來回約¥2,500/人），搭纜車至山頂公園站（標高1,324m）欣賞樹冰雪景與展望台巡禮', note: '現場購票', status: '待安排', must: true },
-          { time: '12:15 - 15:00', cat: '名湯景觀', title: '酸湯溫泉・地獄沼漫步', detail: '若有餘裕轉乘巴士至酸湯溫泉觀賞地獄沼噴氣景觀，搭13:30或14:50末班巴士下山', note: '末班14:50發', status: '待安排' },
+          { time: '12:15 - 15:00', cat: '名湯景觀', title: '酸湯溫泉・地獄沼漫步', detail: '12:15 於纜車站前免預約轉乘 はっこうだ6號（12:30 抵酸ヶ湯温泉，車資 ¥460），參觀地獄沼噴氣景觀後，搭 13:30 或 14:50 末班巴士下山返青森站（¥1,570）', note: '末班 14:50 發 · 附完整時刻表', status: '待安排', bus: true },
           { time: '16:00 - 18:45', cat: '商圈/晚餐', title: '青森站周遭商圈與晚餐（A-FACTORY／睡魔之家／鄉土料理）', detail: '返抵青森站展開周邊逛街行程：A-FACTORY 蘋果伴手禮、睡魔之家 WARASSE，品嚐青森在地鄉土料理晚餐（已收錄 7 間口袋店家，含週五傍晚營業時間提醒）', note: '市區自由行 · 7間口袋名單', status: '待安排', spots: {"listUrl": "https://www.google.com/maps/placelists/list/lFE-EgJibQe53mS-70JLmQ", "items": [{"name": "Osanai（お食事処 おさない）", "cat": "鄉土定食", "hourStatus": "ok", "hours": "✓ 傍晚營業｜16:30–19:30（週一休）", "intro": "創業昭和 28 年的站前老牌食堂，主打青森名產帆立貝料理，必點「帆立貝燒味噌（ほたて貝焼きみそ）」與帆立貝咖哩。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJp7ONMhyfm18Ry4BfwpDrPT4"}, {"name": "Ippachi Sushi（一八寿司）", "cat": "壽司", "hourStatus": "ok", "hours": "✓ 傍晚營業｜17:00–21:00（不定休）", "intro": "大正時期土蔵改建的青森旬魚壽司名店（步行約 7 分），1F 有吧台與桌席、2F 有包廂（桌席可電話預約 017-722-2639）。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJl8fHCh6fm18RsNRuYzaDygc"}, {"name": "Galetteria Da Sasino", "cat": "法式薄餅", "hourStatus": "ok", "hours": "✓ 週五營業至 19:30｜15:00–19:30", "intro": "位於港邊 A-FACTORY 2F，使用青森縣產蕎麥粉與在地食材現做鹹甜法式薄餅，可搭 2F 蘋果酒試飲、走去 ASPAM 看冬花火超順路。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJQcC39R-fm18RDlwkxcfK6Xg"}, {"name": "味之札幌大西（味の札幌 大西）", "cat": "拉麵", "hourStatus": "warn", "hours": "⚠ 出發前確認｜顯示 10:00–15:00（部分資料至晚間）", "intro": "青森靈魂美食「味噌咖哩牛奶拉麵」代表名店（1991 年開業），濃郁味噌咖哩湯頭搭牛奶與奶油意外順口。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8RSfihufm18RbYfiZDGnKD0"}, {"name": "Viennese Sweets Strauss", "cat": "甜點咖啡", "hourStatus": "warn", "hours": "⚠ 17:00 打烊｜10:30–17:00（週一二休）", "intro": "青森站步行 6 分的奧地利國家認證維也納甜點店，招牌為蘋果捲與沙河蛋糕（新青森站內亦有外帶店至 19:00）。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJCf5B0x2fm18RTJBD8SLgAEM"}, {"name": "廣田神社", "cat": "神社", "hourStatus": "warn", "hours": "⚠ 16:30 關門｜08:30–16:30（週三休）", "intro": "青森市總鎮守、日本唯一「病厄除」守護神神社，以蘋果手水舍、金狐狸與蘋果／金魚御守聞名，16:00 抵達僅剩最後半小時。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJs05DOAOfm18RQbQ8BeQs9TE"}, {"name": "Maru Ao Shokudō（丸青食堂）", "cat": "海鮮食堂", "hourStatus": "closed", "hours": "⏰ 白天限定｜07:00–15:30（晚餐時段已打烊）", "intro": "位於站前 AUGA 新鮮市場 B1F 的高 CP 值排隊食堂，主打超澎湃海鮮丼與帆立貝味噌燒（僅收現金），建議改 12/19 早上來吃。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8wx76x6fm18Rp0ghWlx8qWM"}]} },
           { time: '19:00 - 19:30', cat: '節慶煙火', title: '青森港 ASPAM 聖誕市集冬花火（19:00 施放打上花火）', detail: '於青森縣觀光物產館 ASPAM 聖誕市集會場觀賞 19:00 施放的冬季煙火', note: '19:00 施放', status: '待安排', must: true }
         ]
@@ -2239,7 +2368,47 @@
                 <span class="tl-note">📝 ${it.note}</span>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   ${it.ticket ? `<button type="button" class="ticket-toggle-btn" data-ticket-toggle>🎫 E-Ticket / QR</button>` : ''}
-                  ${it.spots ? `<button type="button" class="spots-toggle-btn" data-spots-toggle>📍 口袋店家 (${it.spots.items.length})</button>` : ''}
+                  ${it.bus ? `
+                <div class="bus-box">
+                  <div class="spots-header">
+                    <span class="spots-header-title">🚌 はっこうだ號 冬季時刻表（11/12–3/31）</span>
+                    <a class="spots-all-btn" href="${hakkodaBusData.url}" target="_blank" rel="noopener noreferrer">JR 官網時刻表 ↗</a>
+                  </div>
+                  <div class="bus-dir-title"><span>▲ 去程：青森駅 ➔ 纜車站前 ➔ 酸ヶ湯温泉</span></div>
+                  <div class="bus-table-wrap">
+                    <table class="bus-table">
+                      <thead><tr><th>班次</th><th>青森駅⑪</th><th>新青森</th><th>纜車站前</th><th>酸ヶ湯</th></tr></thead>
+                      <tbody>
+                        ${hakkodaBusData.outbound.map(r => `
+                          <tr class="${r.hi ? 'bus-hi' : ''}">
+                            <td>${r.name}${r.tag ? `<span class="bus-badge ${r.tagCls}">${r.tag}</span>` : ''}</td>
+                            <td>${r.aomori}</td><td>${r.shinaomori}</td><td>${r.ropeway}</td><td>${r.sukayu}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="bus-dir-title"><span>▼ 回程：酸ヶ湯温泉 ➔ 纜車站前 ➔ 青森駅（免預約）</span></div>
+                  <div class="bus-table-wrap">
+                    <table class="bus-table">
+                      <thead><tr><th>班次</th><th>酸ヶ湯</th><th>纜車站前</th><th>青森駅</th><th>新青森</th></tr></thead>
+                      <tbody>
+                        ${hakkodaBusData.inbound.map(r => `
+                          <tr class="${r.hi ? 'bus-hi' : ''}">
+                            <td>${r.name}${r.tag ? `<span class="bus-badge ${r.tagCls}">${r.tag}</span>` : ''}</td>
+                            <td>${r.sukayu}</td><td>${r.ropeway}</td><td>${r.aomori}</td><td>${r.shinaomori}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="bus-tips">
+                    ${hakkodaBusData.tips.map(t => `<div>• ${t}</div>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+              ${it.spots ? `<button type="button" class="spots-toggle-btn" data-spots-toggle>📍 口袋店家 (${it.spots.items.length})</button>` : ''}
+                  ${it.bus ? `<button type="button" class="bus-toggle-btn" data-bus-toggle>🚌 去回程時刻表</button>` : ''}
                   ${it.copy ? `<button type="button" class="copy-btn" data-copy="${it.copy}">複製代號 📋</button>` : ''}
                 </div>
               </div>
@@ -2485,6 +2654,15 @@
         if (box) {
           const isOpen = box.classList.toggle('open');
           ticketBtn.textContent = isOpen ? '🎫 收起 QR Code' : '🎫 E-Ticket / QR';
+        }
+        return;
+      }
+      const busBtn = e.target.closest('[data-bus-toggle]');
+      if (busBtn) {
+        const box = busBtn.closest('.tl-card').querySelector('.bus-box');
+        if (box) {
+          const isOpen = box.classList.toggle('open');
+          busBtn.textContent = isOpen ? '🚌 收起時刻表' : '🚌 去回程時刻表';
         }
         return;
       }
