@@ -1576,6 +1576,68 @@
       padding: 8px 10px;
     }
 
+    /* Floor Grouping & Floor Pills for Department Stores */
+    .floor-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 7px 10px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+    }
+
+    .floor-pills-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-right: 2px;
+    }
+
+    .floor-pill {
+      background: var(--paper);
+      border: 1.8px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .floor-pill.active {
+      background: var(--blue);
+    }
+
+    .floor-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFF2CC;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 5px 11px;
+      margin: 10px 0 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .floor-group-head:first-child {
+      margin-top: 2px;
+    }
+
+    .floor-group-count {
+      font-size: 11px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 1px 8px;
+    }
+
     /* Aomori Pocket Spots Drawer */
     .spots-toggle-btn {
       display: inline-flex;
@@ -2294,6 +2356,8 @@
     let activeTrack = 'all';
     const sendaiSpotsData = [{"group": "seasonal", "name": "仙台市 錦町公園（仙台聖誕市集 2026）", "cat": "🎄 季節限定", "hourStatus": "warn", "hours": "⚠ 12/20 付費日 ¥1,600（含馬克杯）｜12/21–22 免費", "intro": "2026/12/4–12/25（週日 12:00–21:00｜平日 16:00–22:00）。約 40 攤德式山小屋美食、熱紅酒與 6 公尺聖誕樹，建議排 12/21 或 12/22 晚間免費入場！", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJfypGgXgoil8RZ73EcLNXzwk"}, {"group": "seasonal", "name": "定禪寺通綠地（SENDAI 光之樂章 2026）", "cat": "🎄 季節限定", "hourStatus": "ok", "hours": "✓ 每日點燈｜18:00–21:00（免費觀賞）", "intro": "2026/12/4–12/27，127 棵櫸木掛上約 48 萬顆香檳金 LED！每晚 18:30、19:00、20:00 有「Starlight Wink」全街熄燈 1 分鐘再同時齊亮。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJWZhoGDAoil8RQMi3gJvri2g"}, {"group": "food", "name": "Gyutan Tsukasa（牛たん焼 司 仙台駅東口店）", "cat": "🐮 炭烤牛舌", "hourStatus": "ok", "hours": "✓ 每日營業｜11:00–14:00、17:00–23:00", "intro": "JR 仙台站東口步行 2 分（大和魯內飯店 1F），人氣極厚熟成炭烤牛舌與牛舌泡飯，離仙台東 JR 大都會飯店超近！", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJZU24Fhkoil8RNqwZi7SKmJw"}, {"group": "food", "name": "Kotora Sendai-Ekimae（米澤牛燒肉 仔虎 仙台駅前店）", "cat": "🥩 和牛燒肉", "hourStatus": "ok", "hours": "✓ 每日營業｜11:30–15:00、17:00–22:00", "intro": "站西口 Herb SENDAI 8F，山形黑毛和牛／米澤牛名店。平日午間燒肉套餐（¥1,980 起）CP 值超高，建議先線上預約。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJORdwzCMoil8REeVlErILpYY"}, {"group": "food", "name": "仙令鮨 仙台站 3 樓店", "cat": "🍣 立食壽司", "hourStatus": "ok", "hours": "✓ 每日營業｜11:00–21:30（無休）", "intro": "位於 JR 仙台站 3F 壽司通，主打三陸產地直送現流鮮魚，板前現握超新鮮，搭車前後解饞首選。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJi35VXUYpil8R-0NQpcr9sO4"}, {"group": "food", "name": "Kakigoya Rocco（かき小屋ろっこ）", "cat": "🦪 生蠔居酒屋", "hourStatus": "ok", "hours": "✓ 夜間營業｜15:00–24:00（不定休）", "intro": "一番町人氣立飲生蠔居酒屋，全年供應產地直送生蠔與蒸牡蠣（每顆 ¥110 起），可搭配 10 款以上東北地酒。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ75anY38pil8R8Rscm2Xx4co"}, {"group": "food", "name": "Date Cafe O'rder", "cat": "🍙 站內早餐／茶泡飯", "hourStatus": "ok", "hours": "✓ 早鳥營業｜07:15–20:45（週五六日 22:00）", "intro": "JR 仙台站 2F 中央剪票口旁！主打鮭魚親子茶泡飯、毛豆／南蠻味噌飯糰與芋煮湯，12/21–22 早上出門搭車超方便。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJaUjKYRgoil8RPycLAKT_NcM"}, {"group": "food", "name": "Zunda Saryo（ずんだ茶寮 仙台駅ずんだ小径店）", "cat": "🫛 毛豆甜點", "hourStatus": "ok", "hours": "✓ 每日營業｜物販 09:00–21:00｜喫茶 10:00–18:30", "intro": "位於 JR 仙台站 3F ずんだ小径，必喝濃郁香甜「毛豆泥奶昔（ずんだシェイク）」與現搗毛豆麻糬套餐。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJIQAgjxgoil8RJlLtqWr8r-8"}, {"group": "food", "name": "Maison Cœlacanthe（メゾン シーラカンス）", "cat": "🧈 人氣洋菓子", "hourStatus": "ok", "hours": "✓ 每日營業｜平日 11:00–19:00｜週末 10:00–19:00", "intro": "仙台甜點名店 kazunori ikeda 旗下品牌，必買招牌「伊斯尼奶油紅豆最中（イズニーバターモナカ）」，鹹甜奶香超迷人。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJUT3cIWApil8RbuC8RTJFDec"}, {"group": "food", "name": "鯛吉 名掛丁本店（薄皮鯛魚燒）", "cat": "🐟 街邊點心", "hourStatus": "ok", "hours": "✓ 每日營業｜10:30–19:30（賣完提早收）", "intro": "名掛丁商店街排隊名店，外皮薄脆不甜膩，推薦仙台限定「毛豆麻糬（ずんだ餅）」與「牛舌」口味。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAxF0-yIoil8RyVo31PxoFQ4"}, {"group": "food", "name": "Anko(豆沙)屋站前店（ankoya 駅前店）", "cat": "🟥 方形銅鑼燒", "hourStatus": "warn", "hours": "⚠ 週日公休｜10:00–19:00（常午前完售）", "intro": "名掛丁巷弄內人氣方形銅鑼燒，每一口都咬得到滿滿十勝紅豆餡，建議 12/21（週一）或 12/22（週二）早上去買。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJOSs_RSIoil8RXzTb7mpPHiI"}, {"group": "food", "name": "花笠だんご本舗（仙台朝市）", "cat": "🍡 糰子／糯米飯", "hourStatus": "warn", "hours": "⚠ 週日・水休｜08:00–15:00", "intro": "仙台朝市內的手工糰子與山菜／紅豆糯米飯老舖，適合 12/21（週一）或 12/22（週二）早上逛朝市順路買。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ__8P3RqIiV8RKdt_JX72Rzk"}];
     const aomoriSpotsData = [{"group": "spot", "name": "睡魔之家 WA・RASSE（ねぶたの家 ワ・ラッセ）", "cat": "🏮 文化景點", "hourStatus": "ok", "hours": "✓ 週五營業｜09:00–18:00（最後入館 17:30）", "intro": "青森港邊必訪睡魔祭常設展館，能近距離感受巨大立體睡魔燈籠的震撼氣勢，建議排在 A-FACTORY 之前參觀。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJgaL-zx-fm18RQjx7oW_kNcY"}, {"group": "spot", "name": "青森縣觀光物產館 ASPAM（アスパム）", "cat": "🎄 景點／聖誕市集", "hourStatus": "ok", "hours": "✓ 館內至 18:00｜週五聖誕市集至 20:30", "intro": "青森港邊三角形地標，匯集縣內伴手禮與 13 樓展望台；12/18 週五戶外有聖誕市集與 19:00 冬花火！", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJLeQfuuGem18R-4UcSmDn8Cs"}, {"group": "spot", "name": "津輕海峽冬景色歌謠碑（八甲田丸前）", "cat": "🎵 港邊打卡", "hourStatus": "ok", "hours": "✓ 戶外 24H 免費參觀", "intro": "位於青森站旁青函連絡船「八甲田丸」前，站到石碑前感應就會自動播放名曲《津輕海峽・冬景色》的旋律。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJRTOTwN-em18RdYb9DoTs_WU"}, {"group": "cafe", "name": "BAKE & HARRY（&LOVINA 青森站店）", "cat": "🥧 蘋果派專門", "hourStatus": "ok", "hours": "✓ 每日營業｜10:00–20:00（&LOVINA 1F）", "intro": "JR 青森站東口共構商場 1F 的蘋果派與費南雪專門店，主打焦糖青森蘋果搭配卡士達、巧克力或開心果奶油餡，搭車前買超方便。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJvaAScrWfm18Ri6vGRvjylFM"}, {"group": "cafe", "name": "Viennese Sweets Strauss", "cat": "🍰 甜點咖啡", "hourStatus": "warn", "hours": "⚠ 17:00 打烊｜10:30–17:00（週一二休）", "intro": "青森站步行 7 分的奧地利國家認證維也納甜點店，招牌為薩赫蛋糕與蘋果捲（1F 外帶／2F 內用，下山第一站）。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJCf5B0x2fm18RTJBD8SLgAEM"}, {"group": "cafe", "name": "Galetteria Da Sasino", "cat": "🥞 法式薄餅", "hourStatus": "ok", "hours": "✓ 週五營業至 19:30｜15:00–19:30", "intro": "位於港邊 A-FACTORY 2F，使用青森縣產蕎麥粉與在地食材現做鹹甜法式薄餅，可搭 2F 蘋果酒試飲、走去 ASPAM 看冬花火超順路。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJQcC39R-fm18RDlwkxcfK6Xg"}, {"group": "food", "name": "Osanai（お食事処 おさない）", "cat": "🍽️ 鄉土定食", "hourStatus": "ok", "hours": "✓ 傍晚營業｜16:30–19:30（週一休）", "intro": "創業昭和 28 年的站前老牌食堂，主打青森名產帆立貝料理，必點「帆立貝燒味噌（ほたて貝焼きみそ）」與帆立貝咖哩。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJp7ONMhyfm18Ry4BfwpDrPT4"}, {"group": "food", "name": "Ippachi Sushi（一八寿司）", "cat": "🍣 旬魚壽司", "hourStatus": "ok", "hours": "✓ 傍晚營業｜17:00–21:00（不定休）", "intro": "大正時期土蔵改建的青森旬魚壽司名店（步行約 7 分），1F 有吧台與桌席、2F 有包廂（桌席可電話預約 017-722-2639）。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJl8fHCh6fm18RsNRuYzaDygc"}, {"group": "food", "name": "味之札幌大西（味の札幌 大西）", "cat": "🍜 味噌咖哩拉麵", "hourStatus": "warn", "hours": "⚠ 出發前確認｜顯示 10:00–15:00（部分資料至晚間）", "intro": "青森靈魂美食「味噌咖哩牛奶拉麵」代表名店（1991 年開業），濃郁味噌咖哩湯頭搭牛奶與奶油意外順口。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8RSfihufm18RbYfiZDGnKD0"}, {"group": "food", "name": "Maru Ao Shokudō（丸青食堂）", "cat": "🐟 海鮮食堂", "hourStatus": "closed", "hours": "⏰ 白天限定｜07:00–15:30（晚餐時段已打烊）", "intro": "位於站前 AUGA 新鮮市場 B1F 的高 CP 值排隊食堂，主打超澎湃海鮮丼與帆立貝味噌燒（僅收現金），建議改 12/19 早上來吃。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8wx76x6fm18Rp0ghWlx8qWM"}, {"group": "spot", "name": "廣田神社", "cat": "⛩️ 病厄除神社", "hourStatus": "warn", "hours": "⚠ 16:30 關門｜08:30–16:30（週三休）", "intro": "青森市總鎮守、日本唯一「病厄除」守護神神社，以蘋果手水舍、金狐狸與蘋果／金魚御守聞名，適合白天前往。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJs05DOAOfm18RQbQ8BeQs9TE"}];
+    const yokoMallData = [{"id": "yoko-joinus-1", "mallKey": "joinus", "mall": "JOINUS", "floor": "B1", "name": "アフタヌーンティー・リビング", "cat": "生活雜貨", "desc": "Afternoon Tea LIVING：日系優雅生活雜貨、餐具茶具與居家香氛禮品"}, {"id": "yoko-joinus-2", "mallKey": "joinus", "mall": "JOINUS", "floor": "B1", "name": "アーバンリサーチドアーズ", "cat": "服飾配件", "desc": "URBAN RESEARCH DOORS：自然簡約風格男女服飾與質感生活選物"}, {"id": "yoko-joinus-3", "mallKey": "joinus", "mall": "JOINUS", "floor": "B1", "name": "カルディコーヒーファーム", "cat": "咖啡食品", "desc": "KALDI 咖樂迪咖啡農場：招牌免費試飲咖啡、異國食材、抹醬與人氣零食"}, {"id": "yoko-joinus-4", "mallKey": "joinus", "mall": "JOINUS", "floor": "B1", "name": "サマンサモスモス オロフオネ", "cat": "服飾配件", "desc": "SM2 (Samansa Mos2 olohuone)：森林系棉麻女裝、刺繡單品與雜貨"}, {"id": "yoko-joinus-5", "mallKey": "joinus", "mall": "JOINUS", "floor": "B1", "name": "センスオブプレイス バイ アーバンリサーチ", "cat": "服飾配件", "desc": "SENSE OF PLACE：URBAN RESEARCH 旗下平價都會時尚男女服飾"}, {"id": "yoko-joinus-6", "mallKey": "joinus", "mall": "JOINUS", "floor": "B1", "name": "スリーコインズ", "cat": "生活雜貨", "desc": "3COINS：高CP值 300 日圓均一生活雜貨、收納小物、手機配件與旅行用品"}, {"id": "yoko-joinus-7", "mallKey": "joinus", "mall": "JOINUS", "floor": "B1", "name": "ナチュラルキッチン アンド", "cat": "生活雜貨", "desc": "NATURAL KITCHEN &：平價鄉村風木質餐具、烘焙器具與季節裝飾小物"}, {"id": "yoko-joinus-8", "mallKey": "joinus", "mall": "JOINUS", "floor": "1F", "name": "アトモス", "cat": "服飾配件", "desc": "atmos：日本潮流球鞋選貨店，集結 Nike、adidas、New Balance 限定款"}, {"id": "yoko-joinus-9", "mallKey": "joinus", "mall": "JOINUS", "floor": "1F", "name": "治一郎", "cat": "咖啡食品", "desc": "治一郎：靜岡名店超濕潤厚切年輪蛋糕、滑順布丁，伴手禮首選"}, {"id": "yoko-joinus-10", "mallKey": "joinus", "mall": "JOINUS", "floor": "1F", "name": "ルピシア", "cat": "咖啡食品", "desc": "LUPICIA 綠碧茶園：世界茶葉專賣店，各類紅茶、綠茶、水果調味茶與限定茶罐"}, {"id": "yoko-joinus-11", "mallKey": "joinus", "mall": "JOINUS", "floor": "2F", "name": "スタンダードプロダクツ", "cat": "生活雜貨", "desc": "Standard Products：大創旗下高質感平價生活品牌，極簡設計餐具與居家用品"}, {"id": "yoko-joinus-12", "mallKey": "joinus", "mall": "JOINUS", "floor": "2F", "name": "ニコアンド", "cat": "服飾配件", "desc": "niko and ...：日本超人氣複合式生活風格品牌，結合潮流男女服飾與居家雜貨"}, {"id": "yoko-joinus-13", "mallKey": "joinus", "mall": "JOINUS", "floor": "2F", "name": "ポケモンセンターヨコハマ サテライト", "cat": "動漫週邊", "desc": "寶可夢中心橫濱衛星店：精選橫濱限定寶可夢玩偶、文具與人氣周邊商品"}, {"id": "yoko-joinus-14", "mallKey": "joinus", "mall": "JOINUS", "floor": "4F", "name": "アースミュージック＆エコロジープレミアムストア", "cat": "服飾配件", "desc": "earth music&ecology：甜美實穿日系女裝，百搭上衣、洋裝與聯名系列"}, {"id": "yoko-joinus-15", "mallKey": "joinus", "mall": "JOINUS", "floor": "4F", "name": "ケービーエフ", "cat": "服飾配件", "desc": "KBF：URBAN RESEARCH 旗下個性都會女裝，主打簡約俐落剪裁與大地色系"}, {"id": "yoko-joinus-16", "mallKey": "joinus", "mall": "JOINUS", "floor": "4F", "name": "チュチュアンナ", "cat": "服飾配件", "desc": "tutuanna：日本國民襪品與內睡衣專賣店，多樣可愛短襪、發熱襪與居家服"}, {"id": "yoko-joinus-17", "mallKey": "joinus", "mall": "JOINUS", "floor": "4F", "name": "プラザ", "cat": "美妝藥妝", "desc": "PLAZA：人氣美妝保養、流行雜貨與歐美日韓話題零食禮品選物店"}, {"id": "yoko-joinus-18", "mallKey": "joinus", "mall": "JOINUS", "floor": "4F", "name": "ローリーズファーム", "cat": "服飾配件", "desc": "LOWRYS FARM：日系休閒流行女裝，款式多元且好搭，適合日常穿搭"}, {"id": "yoko-lumine-1", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "B2", "name": "カルディコーヒーファーム", "cat": "咖啡食品", "desc": "KALDI 咖樂迪咖啡農場：招牌免費試飲咖啡、異國食材、抹醬與人氣零食"}, {"id": "yoko-lumine-2", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "B2", "name": "PLAZA", "cat": "美妝藥妝", "desc": "PLAZA：人氣美妝保養、流行雜貨與歐美日韓話題零食禮品選物店"}, {"id": "yoko-lumine-3", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "B2", "name": "@cosme STORE", "cat": "美妝藥妝", "desc": "@cosme STORE：日本最大美妝評價網站實體店，集結排行榜熱銷開架與專櫃美妝"}, {"id": "yoko-lumine-4", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "B1", "name": "Aesop", "cat": "美妝藥妝", "desc": "Aesop：澳洲植萃香氛保養品牌，必逛人氣護手霜、身體潔膚露與木質調香水"}, {"id": "yoko-lumine-5", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "1F", "name": "HARBS", "cat": "咖啡食品", "desc": "HARBS：名古屋發源超人氣手工蛋糕店，必吃招牌水果千層蛋糕與鮮奶油草莓蛋糕"}, {"id": "yoko-lumine-6", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "3F", "name": "URBAN RESEARCH", "cat": "服飾配件", "desc": "URBAN RESEARCH：日系質感都會男女服飾選物店，兼具實穿性與流行設計感"}, {"id": "yoko-lumine-7", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "4F", "name": "LOWRYS FARM", "cat": "服飾配件", "desc": "LOWRYS FARM：日系休閒流行女裝，款式多元且好搭，適合日常穿搭"}, {"id": "yoko-lumine-8", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "4F", "name": "Kastane", "cat": "服飾配件", "desc": "Kastane：深受年輕族群喜愛的個性甜酷風女裝，主打特色針織與層次感穿搭"}, {"id": "yoko-lumine-9", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "5F", "name": "FREAK'S STORE", "cat": "服飾配件", "desc": "FREAK'S STORE：美式休閒風格選貨店，集結人氣戶外品牌、聯名服飾與潮流單品"}, {"id": "yoko-lumine-10", "mallKey": "lumine", "mall": "LUMINE 橫濱", "floor": "5F", "name": "アフタヌーンティー・ラブアンドテーブル", "cat": "咖啡食品", "desc": "Afternoon Tea LOVE&TABLE：主打現做水果千層可麗餅與精緻下午茶的人氣甜點咖啡廳"}];
+    let activeYokoFloor = 'all';
     const yokohamaSpotsData = [{"group": "shop", "name": "BEAMS LIFE 橫濱", "cat": "🛍️ 服飾選物", "hourStatus": "ok", "hours": "✓ 週三營業｜10:00–21:00（横浜モアーズ 1F・2F）", "intro": "橫濱站西口 MORE'S 1F・2F 的大型旗艦選物店，集結 BEAMS 男女裝、生活雜貨與限定聯名。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJpf_jhQBdGGARH4bijWkCxZs"}, {"group": "shop", "name": "SENSE OF PLACE by URBAN RESEARCH JOINUS橫濱店", "cat": "🛍️ 日系服飾", "hourStatus": "ok", "hours": "✓ 週三營業｜10:00–21:00（JOINUS 橫濱）", "intro": "位於橫濱站直結 JOINUS 商場內，主打高質感平價日系簡約男女裝。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJFYrnaBJcGGARLIJH5Fzzkos"}, {"group": "shop", "name": "Niko And ...（橫濱 Bay Quarter）", "cat": "🛍️ 生活雜貨", "hourStatus": "ok", "hours": "✓ 週三營業｜11:00–20:00", "intro": "位於橫濱站東口海景商場，服飾與居家雜貨齊全，逛起來寬敞舒適。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF1bUFJddGGARsI0t-Y4DIm8"}, {"group": "shop", "name": "寶可夢中心橫濱（Pokémon Center）", "cat": "🛍️ 寶可夢", "hourStatus": "ok", "hours": "✓ 週三營業｜10:30–20:30（丸井百貨 8F）", "intro": "橫濱站東口 Marui City 8F，有橫濱港海員皮卡丘與蓋歐卡等限定周邊！", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJmUq8Dl1cGGAR-BxAyWCKE04"}, {"group": "sweets", "name": "Kurumicco Factory（鎌倉紅谷）", "cat": "🍰 焦糖核桃餅乾", "hourStatus": "ok", "hours": "✓ 週三營業｜11:00–20:00（Hammerhead 2F）", "intro": "可現場看經典核桃焦糖餅乾製作，咖啡廳必點「クルミミカップ」切邊杯與「飲むクルミッ子」焦糖核桃飲！", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJwR3qMcxdGGARNeXkKoHZaec"}, {"group": "sweets", "name": "Huffnagel（フフナーゲル 橫濱紅磚倉庫店）", "cat": "🍰 奶油夾心餅", "hourStatus": "ok", "hours": "✓ 週三營業｜11:00–20:00（紅磚倉庫 2 號館）", "intro": "橫濱洋菓子名店「かをり」新品牌，燕麥餅乾夾入濃郁奶油餡（蘭姆葡萄、抹茶紅豆等），包裝復古華麗。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlScNAghdGGARlnEFKZjQ9bw"}, {"group": "sweets", "name": "VANILLABEANS（橫濱高島屋店）", "cat": "🍫 巧克力夾心", "hourStatus": "ok", "hours": "✓ 週三營業｜10:00–21:00（橫濱站高島屋）", "intro": "橫濱必買伴手禮代表！招牌「Chocola」生巧克力奶油夾心餅乾外酥內濃郁，高島屋店搭車前買最順手。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJe8qCQwBdGGARgRFiHzcHE2s"}, {"group": "sweets", "name": "Vanilla Beans the Roastery", "cat": "🍫 可可烘焙咖啡", "hourStatus": "ok", "hours": "✓ 週三營業｜11:00–20:00（Hammerhead 2F）", "intro": "附設可可豆烘焙工坊的海景旗艦店，可品嚐現做熱巧克力飲與限定版巧克力甜點。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJe3EcxT1dGGARb0nHAki7bTg"}, {"group": "sweets", "name": "Vanilla Beans Minato Mirai Main Store", "cat": "🍫 港未來總店", "hourStatus": "ok", "hours": "✓ 週三營業｜11:00–19:00（馬車道站步行 3 分）", "intro": "港口未來本店咖啡廳，店內裝潢典雅，適合逛完紅磚倉庫或馬車道時坐下來喝杯可可。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJeRARY1hcGGARQ_4-3C-jdoM"}, {"group": "sweets", "name": "橫濱文明堂 伊勢佐木町一丁目店 + Le Café", "cat": "🥞 文明堂茶館", "hourStatus": "ok", "hours": "✓ 週三營業｜11:00–19:20（無休）", "intro": "只有橫濱本店吃得到的現煎銅鑼燒皮「パステル（Pastel）」與蜂蜜蛋糕冰淇淋，復古昭和茶館氛圍滿分。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJH1icb_RcGGARI5TVEt9C9VQ"}, {"group": "sweets", "name": "Pompadour Motomachi Honten（龐多米元町本店）", "cat": "🥖 橫濱老字號麵包", "hourStatus": "ok", "hours": "✓ 週三營業｜09:00–20:00", "intro": "1969 年創業於橫濱元町的紅袋麵包名店，招牌法國麵包與起司麵包香氣十足。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJgUJQE-FcGGAR5G_wt4sNsW4"}, {"group": "sweets", "name": "Pompadour Bakery（橫濱站西口）", "cat": "🥖 麵包店", "hourStatus": "ok", "hours": "✓ 週三營業｜08:00–21:00", "intro": "位於橫濱站西口附近的分店，方便早上買現烤麵包帶著走。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJS2heIxJcGGAR7q56hRxUbek"}, {"group": "sweets", "name": "POMPADOUR Sogo Yokohama（SOGO B2F）", "cat": "🥖 麵包店", "hourStatus": "ok", "hours": "✓ 週三營業｜10:00–20:00", "intro": "橫濱站東口 SOGO 百貨地下 2 樓分店，搭車回五反田前順路採買很方便。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJZ22anBRcGGARv2XdaMr3Z4o"}, {"group": "food", "name": "Center Grill（センターグリル）", "cat": "🍝 老字號洋食", "hourStatus": "ok", "hours": "✓ 週三營業｜11:00–19:30 L.O.（週一休）", "intro": "1946 年創業於野毛的昭和風洋食名店！號稱番茄醬版「拿坡里義大利麵（スパゲティナポリタン）」發源地，蛋包飯與炸豬排也超人氣。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4aLIXPVcGGARjRJ4578d50M"}, {"group": "food", "name": "Cafe de la Presse", "cat": "☕ 歐風咖啡館", "hourStatus": "ok", "hours": "✓ 週三營業｜10:00–20:00（週一二休）", "intro": "位於日本大通歷史建築「情報文化中心」2F 的巴黎記者沙龍風咖啡館，挑高窗景配經典法式甜點超愜意。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJp8BSrPtcGGARfOmqUSlbe5w"}, {"group": "food", "name": "NIANES（馬車道洋菓子）", "cat": "🍰 質感洋菓子", "hourStatus": "warn", "hours": "⚠ 僅收現金｜11:00–18:00（不定休・禁攝影）", "intro": "馬車道巷弄內低調精緻的手工蛋糕店，鮮奶油草莓蛋糕與布丁評價極高（每次限一組入店、僅收現金）。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJRdcZW55dGGARydiLN4SBWns"}, {"group": "food", "name": "骨付鳥 一鶴 橫濱西口店", "cat": "🍗 香川名物烤雞", "hourStatus": "closed", "hours": "⏰ 週三公休｜12/16 未營業（平日 17:00–23:00）", "intro": "香川丸龜名物胡椒香料烤雞腿名店，⚠️ 注意每週三固定公休，12/16（週三）去橫濱會撲空，可改吃 Center Grill！", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJKdSFkw1cGGARAFa4wfKm8kY"}, {"group": "spot", "name": "開港紀念會館（ジャックの塔）", "cat": "🏛️ 歷史建築", "hourStatus": "ok", "hours": "✓ 週三開放｜09:00–22:00（參觀至 16:00）", "intro": "1917 年落成的紅磚新文藝復興建築（日本國家重要文化財），2 樓彩色玻璃與 36 公尺鐘樓「傑克塔」是必拍地標。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJY2S9HvpcGGARHP1FDOIC89Q"}, {"group": "spot", "name": "Nihon-Odori Street（日本大通）", "cat": "🎄 聖誕點燈大道", "hourStatus": "ok", "hours": "✓ 全天開放｜夜間 SDGs 聖誕點燈（11/20–12/25）", "intro": "日本最早的西式街道，兩旁歐風建築與銀杏並木超好拍，12/16 傍晚還有冬季聖誕點燈。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ6Y5zz_tcGGARchoKsQIDCTw"}, {"group": "spot", "name": "寶可夢郵筒（皮卡丘 & 伊布）", "cat": "📮 寶可夢郵筒", "hourStatus": "ok", "hours": "✓ 戶外 24H 可拍（橫濱市役所前）", "intro": "馬車道／櫻木町一帶的可愛立體寶可夢郵筒，皮卡丘與伊布坐在郵筒頂端超適合打卡！", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5YFCNNpdGGARuyqdAKbTERg"}, {"group": "spot", "name": "波加曼郵筒（ポッチャマポスト）", "cat": "📮 寶可夢郵筒", "hourStatus": "ok", "hours": "✓ 戶外 24H 可拍（JR 櫻木町站前）", "intro": "JR 櫻木町站前的波加曼造型郵筒，剛好就在櫻木町往港未來散步的起點。", "url": "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJcVFBcgBdGGAR51v7g8PQPGM"}];
     const regionMeta = {
       sendai: {
@@ -2309,7 +2373,7 @@
       yokohama: {
         mapUrl: 'https://www.google.com/maps/placelists/list/7btNFRuw6XOFb4VMvuRgkA',
         mapLabel: '開啟橫濱 Google 地圖 ↗',
-        tip: '<strong>💡 橫濱 12/16（週三）探索小指南：</strong>⚠️ <strong>骨付鳥 一鶴 橫濱西口店</strong>每週三公休（12/16 未營業），晚餐推薦改去野毛老字號洋食 <strong>Center Grill</strong>！甜點伴手禮可沿著「櫻木町站（波加曼郵筒）➔ Hammerhead（Kurumicco／Vanilla Beans）➔ 紅磚倉庫（Huffnagel）➔ 日本大通點燈」一路順遊。'
+        tip: '<strong>💡 橫濱 12/16（週三）探索小指南：</strong>橫濱站共構 <strong>JOINUS</strong>（18 間）與 <strong>LUMINE 橫濱</strong>（10 間）已依樓層排好，點上方百貨標籤就能按樓層掃店家並打勾記錄！⚠️ <strong>骨付鳥 一鶴 橫濱西口店</strong>每週三公休（12/16 未營業），晚餐推薦改去野毛老字號洋食 <strong>Center Grill</strong>。'
       }
     };
     let activeRegion = 'sendai';
@@ -2517,21 +2581,109 @@
       }
 
       if (activeRegion === 'yokohama') {
+        const joinusCount = yokoMallData.filter(m => m.mallKey === 'joinus').length;
+        const lumineCount = yokoMallData.filter(m => m.mallKey === 'lumine').length;
         const filterDefs = [
-          { id: 'all', label: `全部 (${yokohamaSpotsData.length})` },
-          { id: 'shop', label: '🛍️ 逛街選物 (4)' },
+          { id: 'joinus', label: `🏬 JOINUS 橫濱 (${joinusCount})` },
+          { id: 'lumine', label: `🏬 LUMINE 橫濱 (${lumineCount})` },
+          { id: 'all', label: `全部 (${yokoMallData.length + yokohamaSpotsData.length})` },
+          { id: 'shop', label: '🛍️ 其他選物 (4)' },
           { id: 'sweets', label: '🍰 甜點伴手禮 (9)' },
           { id: 'food', label: '🍽️ 美食咖啡 (4)' },
           { id: 'spot', label: '📸 景點郵筒 (4)' }
         ];
-        if (!filterDefs.some(f => f.id === shopFilter)) shopFilter = 'all';
+        if (!filterDefs.some(f => f.id === shopFilter)) shopFilter = 'joinus';
         filtersEl.innerHTML = filterDefs.map(f =>
           `<button type="button" class="filter-pill ${shopFilter === f.id ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>`
         ).join('');
 
-        const filteredSpots = shopFilter === 'all'
-          ? yokohamaSpotsData
-          : yokohamaSpotsData.filter(s => s.group === shopFilter);
+        const renderMallByFloors = (mallItems) => {
+          const floorOrder = ['B2', 'B1', '1F', '2F', '3F', '4F', '5F'];
+          const floors = [...new Set(mallItems.map(m => m.floor))].sort((a, b) => {
+            const ia = floorOrder.indexOf(a), ib = floorOrder.indexOf(b);
+            return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+          });
+          if (activeYokoFloor !== 'all' && !floors.includes(activeYokoFloor)) {
+            activeYokoFloor = 'all';
+          }
+          const floorPillsHtml = `
+            <div class="floor-pills-row" id="yokoFloorPills">
+              <span class="floor-pills-label">🛗 樓層快選：</span>
+              <button type="button" class="floor-pill ${activeYokoFloor === 'all' ? 'active' : ''}" data-floor="all">全部樓層</button>
+              ${floors.map(fl => `<button type="button" class="floor-pill ${activeYokoFloor === fl ? 'active' : ''}" data-floor="${fl}">${fl}</button>`).join('')}
+            </div>
+          `;
+          const targetFloors = activeYokoFloor === 'all' ? floors : [activeYokoFloor];
+          const groupsHtml = targetFloors.map(fl => {
+            const flItems = mallItems.filter(m => m.floor === fl);
+            const flDone = flItems.filter(m => shopChecked[m.id]).length;
+            return `
+              <div class="floor-group-head">
+                <span>📍 ${fl} 樓層店家</span>
+                <span class="floor-group-count">已逛 ${flDone} / ${flItems.length}</span>
+              </div>
+              ${flItems.map(s => {
+                const isChecked = !!shopChecked[s.id];
+                return `
+                  <div class="shop-item ${isChecked ? 'checked' : ''}" data-shop-id="${s.id}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+                    <div class="custom-check">${isChecked ? '✓' : ''}</div>
+                    <div>
+                      <div class="shop-meta">
+                        <span class="floor-badge">${s.mall} · ${s.floor}</span>
+                        ${s.cat ? `<span class="must-badge">${s.cat}</span>` : ''}
+                      </div>
+                      <div class="shop-name">${s.name}</div>
+                      <div class="shop-desc">${s.desc}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            `;
+          }).join('');
+          return floorPillsHtml + groupsHtml;
+        };
+
+        if (shopFilter === 'joinus' || shopFilter === 'lumine') {
+          const mallItems = yokoMallData.filter(m => m.mallKey === shopFilter);
+          const doneMall = mallItems.filter(m => shopChecked[m.id]).length;
+          const mallTitle = shopFilter === 'joinus' ? 'JOINUS 橫濱' : 'LUMINE 橫濱';
+          progress.textContent = `${mallTitle} 已逛 ${doneMall} / ${mallItems.length}`;
+          list.innerHTML = renderMallByFloors(mallItems);
+          return;
+        }
+
+        if (shopFilter === 'all') {
+          const doneMallAll = yokoMallData.filter(m => shopChecked[m.id]).length;
+          progress.textContent = `百貨已逛 ${doneMallAll} / ${yokoMallData.length} · 景點美食 ${yokohamaSpotsData.length}`;
+          const joinusItems = yokoMallData.filter(m => m.mallKey === 'joinus');
+          const lumineItems = yokoMallData.filter(m => m.mallKey === 'lumine');
+          const renderSimpleMall = (items) => items.map(s => {
+            const isChecked = !!shopChecked[s.id];
+            return `
+              <div class="shop-item ${isChecked ? 'checked' : ''}" data-shop-id="${s.id}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
+                <div class="custom-check">${isChecked ? '✓' : ''}</div>
+                <div>
+                  <div class="shop-meta">
+                    <span class="floor-badge">${s.mall} · ${s.floor}</span>
+                    ${s.cat ? `<span class="must-badge">${s.cat}</span>` : ''}
+                  </div>
+                  <div class="shop-name">${s.name}</div>
+                  <div class="shop-desc">${s.desc}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          list.innerHTML =
+            '<div class="explore-subhead">🏬 JOINUS 橫濱（依 B1 ➔ 4F 樓層排序）</div>' +
+            renderSimpleMall(joinusItems) +
+            '<hr class="explore-divider"><div class="explore-subhead">🏬 LUMINE 橫濱（依 B2 ➔ 5F 樓層排序）</div>' +
+            renderSimpleMall(lumineItems) +
+            '<hr class="explore-divider"><div class="explore-subhead">📍 橫濱市區景點 ＆ 美食清單</div>' +
+            `<div class="explore-spots-wrap">${renderSpotCardsHtml(yokohamaSpotsData)}</div>`;
+          return;
+        }
+
+        const filteredSpots = yokohamaSpotsData.filter(s => s.group === shopFilter);
         progress.textContent = `橫濱口袋名單 ${filteredSpots.length} / ${yokohamaSpotsData.length}`;
         list.innerHTML = `<div class="explore-spots-wrap">${renderSpotCardsHtml(filteredSpots)}</div>`;
         return;
@@ -2695,7 +2847,8 @@
       const btn = e.target.closest('.region-tab');
       if (!btn) return;
       activeRegion = btn.dataset.region;
-      shopFilter = 'all';
+      shopFilter = activeRegion === 'yokohama' ? 'joinus' : 'all';
+      activeYokoFloor = 'all';
       renderShopping();
     });
 
@@ -2703,11 +2856,18 @@
       const btn = e.target.closest('.filter-pill');
       if (!btn) return;
       shopFilter = btn.dataset.filter;
+      activeYokoFloor = 'all';
       document.querySelectorAll('#shopFilters .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
       renderShopping();
     });
 
     document.getElementById('shopList').addEventListener('click', e => {
+      const floorBtn = e.target.closest('.floor-pill');
+      if (floorBtn) {
+        activeYokoFloor = floorBtn.dataset.floor;
+        renderShopping();
+        return;
+      }
       const item = e.target.closest('.shop-item');
       if (!item) return;
       const id = item.dataset.shopId;
